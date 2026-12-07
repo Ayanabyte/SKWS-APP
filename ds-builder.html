@@ -202,16 +202,19 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 </section>
 <section id="tab-roster" class="section" hidden>
 <div class="eyebrow">02 · CONVOCATORIA CERRADA</div><h2>Participantes y suplentes</h2>
-
-<div class="upload simple-upload" aria-label="Importar capturas de participantes">
-  <label for="participantShots" class="label">Capturas DS</label>
-  <input type="file" id="participantShots" accept="image/*" multiple aria-label="Seleccionar capturas DS">
-  <div class="row actions"><button class="btn" id="readShots" type="button">Leer capturas</button></div>
-  <div class="muted" id="filesInfo" aria-live="polite" hidden></div>
-  <div class="muted" id="ocrStatus" role="status" aria-live="polite" hidden></div>
-</div>
+<section class="bulk-roster-import" aria-labelledby="bulkRosterTitle">
+ <h3 id="bulkRosterTitle">📝 Pegar lista de participantes</h3>
+ <p class="muted">Escribe o pega un jugador por línea indicando si es titular o suplente. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - Titular</code><code>21. Jugador21 - Suplente</code></div>
+ <label class="label" for="bulkRosterText">Lista de participantes</label>
+ <textarea id="bulkRosterText" rows="10" spellcheck="false" autocomplete="off" placeholder="1. Jugador1 - Titular&#10;2. Jugador2 - Titular&#10;21. Jugador21 - Suplente"></textarea>
+ <label class="bulk-replace-option"><input type="checkbox" id="bulkReplace"> <span>Reemplazar la convocatoria actual (en vez de añadir). Conserva las posiciones del mapa de quienes mantienen su tipo.</span></label>
+ <div class="row actions"><button class="btn outline" type="button" id="bulkCheck">🔎 Comprobar texto</button><button class="btn good" type="button" id="bulkApply" disabled>✓ Confirmar participantes</button></div>
+ <div id="bulkStatus" class="muted" role="status" aria-live="polite"></div>
+ <div id="bulkPreviewPanel" class="bulk-preview-panel" hidden></div>
+ <p class="muted">Solo se añadirán nombres confirmados como miembros de SKWS. Podrás corregir la lista antes de continuar.</p>
+</section>
 <section class="manual-entry" aria-labelledby="manualEntryTitle">
-  <h3 id="manualEntryTitle">Añadir manualmente</h3>
+  <h3 id="manualEntryTitle">Añadir o corregir un jugador</h3>
   <div class="manual-controls">
     <select class="member-entry" id="manualPlayer" aria-label="Miembro para añadir"><option value="">Elegir miembro de SKWS</option></select>
     <select id="manualRole" aria-label="Tipo de inscripción"><option value="auto">Plaza disponible</option><option value="starter">Titular</option><option value="sub">Suplente</option></select>
@@ -222,18 +225,8 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <div class="roster-stat"><span class="counter" id="starterCount">Titulares 0/20</span><span class="counter" id="subCount">Suplentes 0/10</span></div><details class="compact-details"><summary>Actualizar THP</summary><div class="thp-supabase-panel"><div id="thpSyncStatus" class="mini-status" role="status" aria-live="polite"></div><button type="button" class="btn outline" id="refreshTHP">Comparar THP con Supabase</button></div></details>
 
 
-<div class="roster-heading"><h3 class="roster-title">Jugadores del equipo</h3><button type="button" class="btn outline roster-clear" id="clearTeamRoster" disabled aria-label="Borrar todos los jugadores de este equipo">Borrar</button></div><div id="rosterList" class="roster-list"></div><details class="compact-details bulk-tool"><summary>Importar lista por texto</summary><section class="bulk-roster-import" aria-labelledby="bulkRosterTitle">
- <h3 id="bulkRosterTitle">📝 Importar participantes por texto</h3>
- <p class="muted">Escribe un jugador por línea, con su tipo de inscripción. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - Titular</code><code>21. Jugador21 - Suplente</code></div>
- <label class="label" for="bulkRosterText">Lista de participantes</label>
- <textarea id="bulkRosterText" rows="8" spellcheck="false" autocomplete="off" placeholder="1. Jugador1 - Titular&#10;2. Jugador2 - Titular&#10;21. Jugador21 - Suplente"></textarea>
- <label class="bulk-replace-option"><input type="checkbox" id="bulkReplace"> <span>Reemplazar la convocatoria actual (en vez de añadir). Conserva las posiciones del mapa de quienes mantienen su tipo.</span></label>
- <div class="row actions"><button class="btn outline" type="button" id="bulkCheck">🔎 Comprobar texto</button><button class="btn good" type="button" id="bulkApply" disabled>✓ Confirmar importación</button></div>
- <div id="bulkStatus" class="muted" role="status" aria-live="polite"></div>
- <div id="bulkPreviewPanel" class="bulk-preview-panel" hidden></div>
- <p class="muted">Solo importa nombres confirmados como miembros de SKWS. No se publica automáticamente: pulsa «Guardar borrador» cuando termines.</p>
-</section>
-</details>
+<div class="roster-heading"><h3 class="roster-title">Jugadores del equipo</h3><button type="button" class="btn outline roster-clear" id="clearTeamRoster" disabled aria-label="Borrar todos los jugadores de este equipo">Borrar</button></div><div id="rosterList" class="roster-list"></div>
+<div hidden aria-hidden="true"><input type="file" id="participantShots" accept="image/*" multiple><button id="readShots" type="button"></button><div id="filesInfo"></div><div id="ocrStatus"></div></div>
 <div class="row actions"><button type="button" class="btn gold" id="toPlan">Continuar al mapa →</button></div>
 </section>
 <section id="tab-plan" class="section" hidden>
@@ -287,6 +280,6 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <script src="js/ds-builder-help-center.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-east.js?v=20260925-all10-v1"></script>
 <script type="module" src="js/ds-builder.js?v=20261102-compact-roster-detected-role-v16"></script>
-<script src="js/ds-builder-wizard.js?v=20261207-1"></script>
+<script src="js/ds-builder-wizard.js?v=20261207-2"></script>
 
 </body></html>
