@@ -46,7 +46,7 @@ function moveFriday(offset){
  populateFridayDates(isoLocalDate(date));loadDraft();
 }
 const teamTime=team=>team==="A"?"18:00":"09:00";
-function fresh(){const savedLanguage=localStorage.getItem("skws-language");return {version:1,battle_date:$("battleDate").value,team:$("team").value,serverTime:teamTime($("team").value),templateName:"Operation Skyhook",keyword:"ANUBIS",leader:"",alternate:"",language:(["es","en","de"].includes(savedLanguage)?savedLanguage:"es"),baseMapDataUrl:"",roster:[],phase1:{H1:[],H2:[],H3:[],H4:[],HUB:[]},phase2:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],SILO:[],ARSENAL:[],MERC:[]},missions:{INFO:[],REF1:[],REF2:[]},subs:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],REF1:[],REF2:[]},subsPhase2:{H1:[],H2:[],H3:[],H4:[],SILO:[],ARSENAL:[],MERC:[],HUB:[],INFO:[],REF1:[],REF2:[]}};}
+function fresh(){const savedLanguage=localStorage.getItem("skws-language");return {version:1,battle_date:$("battleDate").value,team:$("team").value,serverTime:teamTime($("team").value),templateName:"Operation Skyhook",keyword:"I'm your dad",leader:"",alternate:"",language:(["es","en","de"].includes(savedLanguage)?savedLanguage:"es"),baseMapDataUrl:"",roster:[],phase1:{H1:[],H2:[],H3:[],H4:[],HUB:[]},phase2:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],SILO:[],ARSENAL:[],MERC:[]},missions:{INFO:[],REF1:[],REF2:[]},subs:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],REF1:[],REF2:[]},subsPhase2:{H1:[],H2:[],H3:[],H4:[],SILO:[],ARSENAL:[],MERC:[],HUB:[],INFO:[],REF1:[],REF2:[]}};}
 function canonical(raw){
  const key=normal(raw);
  const aliases={};
@@ -237,7 +237,8 @@ async function loadDraft(show=true){
  }catch(e){notice("No se pudo recuperar la jornada: "+(e.message||e),"error");return false;}
 }
 function syncOperationPreset(){const preset=$("operationPreset");if(!preset)return;const known=["Operation Skyhook","Operation Ashes","Order 66"];preset.value=known.includes($("templateName").value)?$("templateName").value:"";}
-function syncSetup(){for(const key of ["templateName","keyword","language"])$(key).value=state[key];syncOperationPreset();updateLeaders();}
+function syncKeywordPreset(){const preset=$("keywordPreset");if(!preset)return;const known=["I'm your dad","May the Force be with you"];preset.value=known.includes($("keyword").value)?$("keyword").value:"";}
+function syncSetup(){for(const key of ["templateName","keyword","language"])$(key).value=state[key];syncOperationPreset();syncKeywordPreset();updateLeaders();}
 function counts(){return {starter:state.roster.filter(x=>x.role==="starter").length,sub:state.roster.filter(x=>x.role==="sub").length};}
 function removeAssignments(name){for(const field of ["phase1","phase2","missions","subs","subsPhase2"])for(const key of Object.keys(state[field]))state[field][key]=state[field][key].filter(n=>n!==name);}
 function addRoster(name,role){
@@ -1395,6 +1396,8 @@ function events(){
  for(const key of ["templateName","keyword","leader","alternate","language"])$(key).addEventListener("change",()=>{if(!state)return;state[key]=$(key).value;mutate();});
  $("operationPreset").addEventListener("change",()=>{const value=$("operationPreset").value;if(!value){$("templateName").focus();return;}$("templateName").value=value;if(state){state.templateName=value;mutate();}});
  $("templateName").addEventListener("input",syncOperationPreset);
+ $("keywordPreset").addEventListener("change",()=>{const value=$("keywordPreset").value;if(!value){$("keyword").focus();return;}$("keyword").value=value;if(state){state.keyword=value;mutate();}});
+ $("keyword").addEventListener("input",syncKeywordPreset);
  $("saveDraftPlan").onclick=()=>saveDraft();$("saveDraftBottom").onclick=()=>saveDraft();$("publishPlan").onclick=()=>saveDraft(true);
  $("participantShots").onchange=()=>{$("filesInfo").textContent=$("participantShots").files.length+" capturas seleccionadas.";$("filesInfo").hidden=!$("participantShots").files.length;};$("readShots").onclick=readShots;
  $("ocrResultClose").onclick=closeOCRResult;
