@@ -90,7 +90,7 @@ async function raiseOfficialTHP(name,ocrValue,{reviewed=false,initializing=false
  const previous=parseOfficialTHP(latest.thp);
  if(previous!=null&&next<=previous+0.00001){syncLocalMemberTHP(official);return {status:"unchanged",previous,current:previous};}
  if((!reviewed&&previous==null)||(previous!=null&&next-previous>MAX_OCR_THP_INCREASE+0.00001&&(!reviewed||initializing)))return {status:"ignored",previous,current:previous};
- const stored=String(next)+"M";
+ const stored=Math.round(next*100)/100;
  let query=sb.from("skws_players").update({thp:stored}).eq("name",official);
  query=latest.thp==null?query.is("thp",null):query.eq("thp",latest.thp);
  const {data:updated,error:writeError}=await query.select("name,thp");
@@ -340,16 +340,19 @@ function evaluateBulkRoster(){
   if(!original)continue;
   if(/^(?:fuerza\s+especial\s*[ab]|(?:team|equipo)\s*[ab]|desert\s+storm|(?:titulares?|suplentes?|starters?|substitutes?)\s*(?:\(\s*\d+\s*\))?)\s*[:\-–—]?\s*$/i.test(original))continue;
   const cleaned=original.replace(/^(?:\d{1,3}[.)]\s*|[-*•]\s*)/,"").trim();
-  const found=cleaned.match(/^(.+?)\s*[-–—:]\s*(titular|suplente|starter|substitute|reserve)\s*\.?$/i);
+  const found=cleaned.match(/^(.+?)\s*[-–—:;]\s*(titular|suplente|starter|sub|substitute|reserve)\s*\.?$/i);
   if(!found){errors.push("Línea "+(i+1)+": usa Nombre - Starter o Nombre - Sub ("+original+").");continue;}
-  const rawName=found[1].trim();
+  const powerMatch=found[1].match(/^(.+?)\s*[-–—:;]\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*[mM]?$/);
+  const rawName=(powerMatch?powerMatch[1]:found[1]).trim();
+  const inputTHP=powerMatch?parseOfficialTHP(powerMatch[2]):null;
+  if(powerMatch&&inputTHP==null){errors.push("THP inválido: "+original);continue;}
   const name=canonical(rawName);
   if(!name){errors.push("Línea "+(i+1)+": «"+rawName+"» no coincide con un miembro actual de SKWS.");continue;}
   const key=normal(name),role=/^(titular|starter)$/i.test(found[2])?"starter":"sub";
   if(seen.has(key)){errors.push("Línea "+(i+1)+": «"+name+"» está repetido en el texto.");continue;}
   seen.add(key);
   if(rosterOther.has(key)){errors.push("Línea "+(i+1)+": «"+name+"» ya pertenece al otro equipo en esta jornada.");continue;}
-  parsed.push({name,role,line:i+1});
+  parsed.push({name,role,line:i+1,inputTHP});
  }
  if(!parsed.length)errors.push("No hay participantes válidos para importar.");
  const replace=$("bulkReplace").checked;
@@ -389,9 +392,9 @@ function previewBulkRoster(){
  const problems=result.errors.length?
   "<div class=\"notice error\"><strong>Corrige estas incidencias antes de importar:</strong><ul>"+
   result.errors.map(e=>"<li>"+esc(e)+"</li>").join("")+"</ul></div>":
-  "<div class=\"notice success\">✓ Lista válida. Puedes confirmar la importación. El THP se obtiene de Supabase.</div>";
+  "<div class=\"notice success\">✓ Lista válida. Puedes confirmar la importación. El THP se obtiene de Supabase y solo aumenta si el texto contiene un valor superior.</div>";
  const details=result.parsed.length?"<details><summary>Ver los "+result.parsed.length+" jugadores reconocidos</summary><ol>"+
-  result.parsed.map(p=>"<li>"+esc(p.name)+" — "+(p.role==="starter"?"Starter":"Sub")+"</li>").join("")+
+  result.parsed.map(p=>"<li>"+esc(p.name)+" — "+(p.role==="starter"?"Starter":"Sub")+" — THP: "+(Math.max(p.inputTHP||0,memberTHP(p.name)||0)?Math.max(p.inputTHP||0,memberTHP(p.name)||0).toFixed(2).replace(".",","):"—")+"</li>").join("")+
   "</ol></details>":"";
  box.innerHTML=summary+problems+details+
   (!result.errors.length&&(result.starter<20||result.sub<10)?"<p class=\"muted\">Convocatoria incompleta: puedes añadir más jugadores después.</p>":"");
@@ -400,7 +403,7 @@ function previewBulkRoster(){
  $("bulkStatus").textContent=result.errors.length?"No se ha modificado la convocatoria.":"Revisión completa. Confirma para aplicar los cambios.";
  $("bulkStatus").className="notice "+(result.errors.length?"error":"info");
 }
-function applyBulkRoster(){
+async function applyBulkRoster(){
  if(!state||!bulkRosterPreviewSignature||bulkRosterPreviewSignature!==bulkSignature()){
   invalidateBulkRoster();
   notice("La convocatoria ha cambiado. Comprueba de nuevo el texto antes de importarlo.","error");return;
@@ -410,6 +413,11 @@ function applyBulkRoster(){
  if(result.replace&&state.roster.length&&!window.confirm(
   "¿Reemplazar los "+state.roster.length+" participantes actuales por "+result.planned.length+"? Se quitarán las asignaciones de los jugadores eliminados o que cambien de tipo."
  ))return;
+ $("bulkApply").disabled=true;
+ try{
+  for(const p of result.parsed){if(p.inputTHP!=null)await raiseOfficialTHP(p.name,p.inputTHP,{reviewed:true});}
+  for(const p of result.planned)p.power=memberTHP(p.name);
+ }catch(error){$("bulkApply").disabled=false;notice("Error THP: "+(error.message||error),"error");return;}
  if(result.replace){
   for(const old of state.roster){
    const next=result.planned.find(p=>normal(p.name)===normal(old.name));
