@@ -170,7 +170,22 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 
 </style>
 <link rel="stylesheet" href="skws-galactic.css?v=20261207-2">
-</head>
+<style>
+body.wizard-active main{max-width:none;width:100%;padding:12px;box-sizing:border-box}
+body.wizard-active #app{min-height:calc(100dvh - 100px)}
+body.wizard-active .steps{display:none!important}
+body.wizard-active #strategyWizard{position:static!important;width:auto!important;max-width:none!important;margin:0 0 16px}
+body.wizard-active.wizard-intro #strategyWizard{min-height:55dvh;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
+body.wizard-active.wizard-intro .wizard-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+body.wizard-active.wizard-intro #wizardTitle{font-size:clamp(24px,5vw,44px)}
+body.wizard-active.wizard-intro #wizardText{font-size:clamp(17px,2.5vw,23px);line-height:1.65;max-width:760px;margin:auto}
+body.wizard-active.wizard-intro #app>section{display:none!important}
+#wizardFooter{display:none}
+body.wizard-active #wizardFooter{display:flex;position:sticky;bottom:0;z-index:20;background:#101b2a;padding:12px;gap:10px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #35536b}
+body.wizard-active[data-wizard-step="2"] #tab-roster>.manual-entry,body.wizard-active[data-wizard-step="2"] #tab-roster>.roster-heading,body.wizard-active[data-wizard-step="2"] #rosterList,body.wizard-active[data-wizard-step="3"] .bulk-roster-import,body.wizard-active #toPlan,body.wizard-active #toPublish{display:none!important}
+body.wizard-active[data-wizard-step="5"] #board,body.wizard-active[data-wizard-step="5"] #buildingList,body.wizard-active[data-wizard-step="5"] #phaseHelp{display:none!important}
+body.wizard-active[data-wizard-step="4"] #specialSection,body.wizard-active[data-wizard-step="6"] #specialSection{display:none!important}
+</style></head>
 <body>
 <header><div class="head"><a class="back" href="index.html" aria-label="Volver al inicio">‹</a><img class="brand" src="assets/logo.svg" alt="SKWS"><div class="heading"><small>SKWS · DESERT STORM COMMAND</small><h1>DS BUILDER</h1><p>Convocatoria · Mapas tácticos · Publicación</p></div></div></header>
 <main>
@@ -204,7 +219,7 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <div class="eyebrow">02 · CONVOCATORIA CERRADA</div><h2>Participantes · Starter / Sub</h2>
 <section class="bulk-roster-import" aria-labelledby="bulkRosterTitle">
  <h3 id="bulkRosterTitle">📝 Pegar lista de participantes</h3>
- <p class="muted">Escribe o pega un jugador por línea indicando Starter o Sub. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - Starter</code><code>21. Jugador21 - Sub</code></div>
+ <p class="muted">Escribe o pega un jugador por línea indicando Starter o Sub. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - 102,20 - Starter</code><code>21. Jugador21 - 98,50 - Sub</code></div>
  <label class="label" for="bulkRosterText">Lista de participantes</label>
  <textarea id="bulkRosterText" rows="10" spellcheck="false" autocomplete="off" placeholder="1. Jugador1 - Starter&#10;2. Jugador2 - Starter&#10;21. Jugador21 - Sub"></textarea>
  <label class="bulk-replace-option"><input type="checkbox" id="bulkReplace"> <span>Reemplazar la convocatoria actual (en vez de añadir). Conserva las posiciones del mapa de quienes mantienen su tipo.</span></label>
@@ -279,7 +294,7 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <script src="js/ds-builder-help-west.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-center.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-east.js?v=20260925-all10-v1"></script>
-<script type="module" src="js/ds-builder.js?v=20261207-thp-2-decimals-v18"></script>
-<script src="js/ds-builder-wizard.js?v=20261207-3"></script>
+<script type="module" src="js/ds-builder.js?v=20261207-4"></script>
+<script src="js/ds-builder-wizard.js?v=20261207-4"></script>
 
 </body></html>
