@@ -261,7 +261,7 @@ function clearTeamRoster(){
  const yes=window.confirm("¿Borrar los "+total+" jugadores del Team "+state.team+
   " ("+state.battle_date+") y vaciar sus asignaciones en ambas fases?"+
   (pending?" También se descartarán los resultados pendientes del OCR.":"")+
-  "\n\nNo se borrarán los miembros SKWS ni sus THP de los datos almacenados. Para conservar el borrado, guarda el borrador.");
+  "\n\nNo se borrarán los miembros SKWS ni sus THP de los datos almacenados. ");
  if(!yes)return false;
  // Empty all current-team placements, including substitute routes and missions.
  for(const field of ["phase1","phase2","missions","subs","subsPhase2"]){
@@ -403,7 +403,7 @@ function previewBulkRoster(){
  $("bulkStatus").textContent=result.errors.length?"No se ha modificado la convocatoria.":"Revisión completa. Confirma para aplicar los cambios.";
  $("bulkStatus").className="notice "+(result.errors.length?"error":"info");
 }
-async function applyBulkRoster(){
+async async function applyBulkRoster(){
  if(!state||!bulkRosterPreviewSignature||bulkRosterPreviewSignature!==bulkSignature()){
   invalidateBulkRoster();
   notice("La convocatoria ha cambiado. Comprueba de nuevo el texto antes de importarlo.","error");return;
@@ -432,9 +432,9 @@ async function applyBulkRoster(){
  bulkRosterPreviewSignature="";
  $("bulkApply").disabled=true;
  $("bulkPreviewPanel").hidden=true;
- $("bulkStatus").textContent="✓ Texto importado: "+result.starter+" Starter, "+result.sub+" Sub. Guarda el borrador para sincronizarlo con SKWS.";
+ $("bulkStatus").textContent="✓ Texto importado: "+result.starter+" Starter, "+result.sub+" Sub. Continúa al siguiente paso.";
  $("bulkStatus").className="notice success";
- notice("✓ Participantes importados en Team "+state.team+". Guarda el borrador para conservarlos en los datos almacenados.","success");
+ notice("✓ Participantes importados en Team "+state.team+". Continúa al siguiente paso.","success");
 }
 function renderStats(){
  if(!state)return;
@@ -1129,7 +1129,7 @@ function renderSubDestinationPanel(which){
    targetKeys.map(k=>'<option value="'+k+'"'+(k===destination?' selected':'')+'>'+esc(BUILDINGS[k].label)+'</option>').join('')+
    '</select></div>';
  }).join("");
- return '<div class="building phase2-sub-panel"><div class="building-head"><h3>🔵 Destinos manuales de Sub · '+(first?'Fase 1':'Fase 2')+'</h3><span class="counter '+(assigned!==subs.length?'warn':'')+'">'+assigned+'/'+subs.length+'</span></div>'+
+ return '<div class="building phase2-sub-panel"><div class="building-head"><h3>🔵 Editar posición de Sub · '+(first?'Fase 1':'Fase 2')+'</h3><span class="counter '+(assigned!==subs.length?'warn':'')+'">'+assigned+'/'+subs.length+'</span></div>'+
   '<p class="muted"><span>'+(first?'Elige libremente un hospital, Science Hub, Info Center o una refinería. Silo, Arsenal y Mercenary siguen cerrados durante esta fase.':'Elige cualquier edificio para cada Sub: Silo, Science Hub, Arsenal, Info Center, Mercenary, hospitales o refinerías.')+'</span> <span>Los Sub no ocupan plazas adicionales; solo entran cuando hay hueco.</span></p>'+
   '<div class="phase2-sub-grid">'+(cards||'<p class="muted">No hay Sub inscritos.</p>')+'</div></div>';
 }
@@ -1156,11 +1156,7 @@ function autoAssign(){
    if(name)used.add(name);
    return name||null;
   };
-  state.missions={
-   INFO:[pick(state.phase1.H4[1]),pick(state.phase1.H1[1])].filter(Boolean),
-   REF1:[pick(state.phase1.H1[2])].filter(Boolean),
-   REF2:[pick(state.phase1.H2[2])].filter(Boolean)
-  };
+  for(const k of Object.keys(state.missions))state.missions[k]=state.missions[k].filter(n=>hospitalPool.includes(n));
   const power=new Map(starters.map(r=>[r.name,r.power==null?0:Number(r.power)||0]));
   const strength=k=>state.phase1[k].reduce((sum,name)=>sum+(power.get(name)||0),0);
   const hospitalByStrength=[...HOSP].sort((a,b)=>strength(b)-strength(a));
@@ -1191,7 +1187,7 @@ function autoAssign(){
   "✓ Los 20 Starter repartidos en "+(phase==="phase1"?"Fase 1":"Fase 2")+". ";
  if(withoutPower.length)message+=withoutPower.length+" Starter"+
   " sin THP: reparto provisional, no equilibrado por poder. Añade sus THP y revisa el mapa. ";
- notice(message+"Comprueba el reparto antes de guardar.",partial?"info":"success");
+ notice(message+"Comprueba el reparto antes de continuar.",partial?"info":"success");
 }
 function validate(){
  const errors=[],warnings=[];const countsNow=counts();
