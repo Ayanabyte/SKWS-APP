@@ -90,4 +90,16 @@ const newStrings=[
 ["Bienvenida al Strategy Wizard","Welcome to the Strategy Wizard","Willkommen beim Strategieassistenten"]
 ];
 for(const [i,lang] of [[1,"en"],[2,"de"]])i18n.registerExtras(lang,Object.fromEntries(newStrings.map(row=>[row[0],row[i]])));
+const fixes=[
+["SKWS · DESERT STORM · DS STRATEGY BUILDER · SOLO PARA ADMINISTRADORES R4/R5","SKWS · DESERT STORM · DS STRATEGY BUILDER · FOR R4/R5 ADMINISTRATORS ONLY","SKWS · DESERT STORM · STRATEGIEASSISTENT · NUR FÜR R4/R5-ADMINISTRATOREN"],
+["Elegir Starter responsable","Choose Starter caller","Verantwortlichen Starter wählen"],
+["4 Starter por hospital y 4 en Science Hub. Info Center (2) y cada refinería (1) son misiones desde hospitales; nadie abandona Science Hub.","4 Starter per hospital and 4 at Science Hub. Info Center (2) and each refinery (1) are missions from hospitals; nobody leaves Science Hub.","4 Starter pro Hospital und 4 im Science Hub. Info Center (2) und jede Raffinerie (1) sind Sondermissionen von Hospitalen; niemand verlässt Science Hub."],
+["2 Starter por hospital; 4 en Silo; 2 en Arsenal, Mercenary, Science Hub e Info Center. Apoyo bidireccional Arsenal ↔ Info Center y Mercenary ↔ Science Hub.","2 Starter per hospital; 4 at Silo; 2 each at Arsenal, Mercenary, Science Hub and Info Center. Mutual support: Arsenal ↔ Info Center and Mercenary ↔ Science Hub.","2 Starter pro Hospital; 4 am Silo; je 2 bei Arsenal, Mercenary, Science Hub und Info Center. Gegenseitige Unterstützung: Arsenal ↔ Info Center und Mercenary ↔ Science Hub."],
+["Misiones especiales","Special missions","Sondermissionen"],
+["Los Starter de hospital pueden recibir una misión adicional en Info Center o las refinerías. Defienden su hospital y se desplazan entre este y la misión asignada. Cada fase tiene sus propias asignaciones.","Hospital Starter can receive an additional mission at Info Center or a refinery. They defend their hospital and move between it and the assigned mission. Each phase has separate assignments.","Hospital-Starter können eine zusätzliche Mission im Info Center oder einer Raffinerie erhalten. Sie verteidigen ihr Hospital und wechseln zwischen Hospital und Mission. Jede Phase hat eigene Zuweisungen."],
+["🔵 Editar posición de Sub · Fase 1","🔵 Edit Sub positions · Phase 1","🔵 Sub-Positionen bearbeiten · Phase 1"],
+["🔵 Editar posición de Sub · Fase 2","🔵 Edit Sub positions · Phase 2","🔵 Sub-Positionen bearbeiten · Phase 2"],
+["En el último minuto, el responsable o el alternativo comunica la palabra clave. Todos deben dirigirse al Nuclear Silo.","In the last minute, the caller or backup posts the keyword. Everyone must go to Nuclear Silo.","In der letzten Minute gibt der Verantwortliche oder Vertreter das Codewort. Alle müssen zum Nuklearsilo."],
+["El correo, el anuncio, los carteles y la pestaña DS se generan a partir de la misma estrategia.","Mail, announcement, posters and DS page use the same strategy.","Nachricht, Ankündigung, Karten und DS-Seite verwenden dieselbe Strategie."]
+];for(const [i,l] of [[1,"en"],[2,"de"]])i18n.registerExtras(l,Object.fromEntries(fixes.map(x=>[x[0],x[i]])));
 })();
