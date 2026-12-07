@@ -59,4 +59,35 @@ const manualLocales={"en":["Secondary missions never create extra starter slots.
 for(const [code,values] of Object.entries(manualLocales)){
  i18n.registerExtras(code,Object.fromEntries(manualKeys.map((key,index)=>[key,values[index]])));
 }
+
+const newStrings=[
+["📝 Pegar lista de participantes","📝 Paste participant list","📝 Teilnehmerliste einfügen"],
+["Escribe o pega un jugador por línea indicando Starter o Sub. Puedes incluir la numeración.","Enter or paste one player per line, specifying Starter or Sub. Numbering is optional.","Gib pro Zeile einen Spieler mit Starter oder Sub ein. Die Nummerierung ist optional."],
+["✓ Confirmar participantes","✓ Confirm participants","✓ Teilnehmer bestätigen"],
+["Solo se añadirán nombres confirmados como miembros de SKWS. Podrás corregir la lista antes de continuar.","Only confirmed SKWS members will be added. You can correct the list before continuing.","Nur bestätigte SKWS-Mitglieder werden hinzugefügt. Du kannst die Liste vor dem Fortfahren korrigieren."],
+["Añadir o corregir un jugador","Add or correct a player","Spieler hinzufügen oder korrigieren"],
+["Plaza disponible","Available slot","Freier Platz"],
+["Añadir jugador","Add player","Spieler hinzufügen"],
+["Jugadores del equipo","Team players","Teamspieler"],
+["Borrar","Clear","Löschen"],
+["Actualizar THP","Update THP","THP aktualisieren"],
+["Comparar THP con Supabase","Compare THP with Supabase","THP mit Supabase vergleichen"],
+["Participantes · Starter / Sub","Participants · Starter / Sub","Teilnehmer · Starter / Sub"],
+["Elegir Starter libre","Choose available Starter","Freien Starter wählen"],
+["Misiones y destinos Sub","Missions and Sub destinations","Missionen und Sub-Ziele"],
+["Sin asignar","Unassigned","Nicht zugewiesen"],
+["Elegir responsable","Choose caller","Verantwortlichen wählen"],
+["Fecha de Desert Storm · viernes","Desert Storm date · Friday","Desert-Storm-Datum · Freitag"],
+["Selecciona el viernes y el equipo. Puedes guardar la estrategia desde el mapa.","Select Friday and the team. You can save the strategy from the map.","Wähle Freitag und Team. Du kannst die Strategie auf der Karte speichern."],
+["Los edificios mantienen su posición. Toca uno para asignar jugadores. Cada fase tiene su propia distribución.","Buildings stay in place. Tap one to assign players. Each phase has its own assignments.","Gebäude bleiben an ihrer Position. Tippe auf eines, um Spieler zuzuweisen. Jede Phase hat eigene Zuweisungen."],
+["Las misiones secundarias no duplican una plaza Starter. Asigna manualmente cada Sub a cualquier edificio abierto en Fase 1 y Fase 2. Los destinos pueden ser diferentes; los Sub solo podrán entrar cuando haya una plaza libre.","Secondary missions do not create extra Starter slots. Assign each Sub to any open building in Phase 1 and Phase 2. Destinations may differ; Sub can enter only when a slot is free.","Nebenmissionen belegen keinen zusätzlichen Starter-Platz. Weise jedem Sub in Phase 1 und Phase 2 ein geöffnetes Gebäude zu. Ziele dürfen abweichen; Eintritt nur bei freiem Platz."],
+["El correo, el anuncio, los carteles y la pestaña DS se generan a partir del mismo borrador.","Mail, announcement, posters and the DS page use the same draft.","Nachricht, Ankündigung, Karten und DS-Seite verwenden denselben Entwurf."],
+["Texto completo sin imágenes, con las asignaciones de ambas fases y las reglas de los Sub.","Full text without images, with assignments for both phases and Sub rules.","Vollständiger Text ohne Bilder mit Zuweisungen beider Phasen und Sub-Regeln."],
+["Máximo 500 caracteres. Puedes editarlo; el contador se actualiza en directo.","Maximum 500 characters. You can edit it; the counter updates live.","Maximal 500 Zeichen. Bearbeitbar mit Live-Zähler."],
+["Genera imágenes verticales con el mapa, Starter, misiones verdes y Sub azules. No se suben automáticamente al juego.","Generate vertical images with the map, Starter, green missions and blue Sub. Images are not uploaded to the game automatically.","Erstelle Hochformatbilder mit Karte, Starter, grünen Missionen und blauen Sub. Kein automatischer Upload ins Spiel."],
+["ÚLTIMO ASALTO · ACTIVACIÓN MANUAL","FINAL ASSAULT · MANUAL ACTIVATION","LETZTER ANGRIFF · MANUELLE AKTIVIERUNG"],
+["Solo el responsable (o el alternativo) escribe la palabra clave en el chat del equipo. Al verla: abandonar hospitales, concentrarse en Nuclear Silo y tomar Info Center. No se activa automáticamente.","Only the caller or alternate posts the keyword in team chat. In the last minute, everyone goes to Nuclear Silo. Activation is manual.","Nur der Verantwortliche oder sein Vertreter schreibt das Codewort in den Teamchat. In der letzten Minute gehen alle zum Nuklearsilo. Die Aktivierung erfolgt manuell."],
+["Bienvenida al Strategy Wizard","Welcome to the Strategy Wizard","Willkommen beim Strategieassistenten"]
+];
+for(const [i,lang] of [[1,"en"],[2,"de"]])i18n.registerExtras(lang,Object.fromEntries(newStrings.map(row=>[row[0],row[i]])));
 })();
