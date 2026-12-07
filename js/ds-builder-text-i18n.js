@@ -71,7 +71,7 @@ const newStrings=[
 ["Jugadores del equipo","Team players","Teamspieler"],
 ["Borrar","Clear","Löschen"],
 ["Actualizar THP","Update THP","THP aktualisieren"],
-["Comparar THP con Supabase","Compare THP with Supabase","THP mit Supabase vergleichen"],
+["Comparar THP con los datos almacenados","Compare THP with stored data","THP mit gespeicherten Daten vergleichen"],
 ["Participantes · Starter / Sub","Participants · Starter / Sub","Teilnehmer · Starter / Sub"],
 ["Elegir Starter libre","Choose available Starter","Freien Starter wählen"],
 ["Misiones y destinos Sub","Missions and Sub destinations","Missionen und Sub-Ziele"],
