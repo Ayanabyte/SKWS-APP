@@ -37,6 +37,7 @@ function installStyle(){if($("dsPlanCss"))return;const s=document.createElement(
  ".ds-poster-card h3{font-size:12px;margin:0;padding:11px;color:#174c66}.ds-poster-card img{display:block;width:100%;height:auto;cursor:zoom-in}",
  ".ds-poster-actions{padding:10px}.ds-poster-actions a{display:inline-block;border-radius:9px;background:#127b92;color:white;text-decoration:none;padding:9px;font-size:11px;font-weight:850}",
  "@media(max-width:680px){.ds-poster-grid{grid-template-columns:1fr}}",
+ ".ds-squad-roster{display:block!important;background:#081525;border-radius:14px;padding:10px;color:#eaf5ff}.ds-roster-search{box-sizing:border-box;width:100%;padding:12px;border:1px solid #41627b;border-radius:9px;background:#102338;color:#fff;margin-bottom:12px}.ds-squad{--accent:#f4c86a;border:1px solid var(--accent);border-radius:12px;margin:0 0 14px;padding:8px;background:#0d1d30;box-shadow:0 0 10px #e8ba3525}.ds-squad.sub{--accent:#55d8ff;box-shadow:0 0 10px #55d8ff25}.ds-squad-head{display:flex;justify-content:space-between;align-items:center;color:var(--accent);padding:8px;background:transparent;position:static}.ds-squad-head strong{font-size:18px;letter-spacing:1px}.ds-squad-head small{display:block;color:#b9c9dc;font-size:11px}.ds-squad-list{display:grid;gap:6px}.ds-squad .player{display:flex;align-items:center;gap:10px;padding:10px;background:#14283d;border:1px solid #29435b;border-radius:9px;color:#fff;min-width:0}.ds-squad .player[hidden]{display:none!important}.ds-squad .player__name{color:#fff;overflow-wrap:anywhere}.ds-squad .player__n{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);background:#091728;display:grid;place-items:center;overflow:hidden}.ds-squad .player__avatar img{width:100%;height:100%;object-fit:cover}.ds-squad .ds-roster-extra{color:#c1d5e7;font-size:11px}.ds-squad .ds-badge{background:transparent;color:var(--accent);border:1px solid var(--accent)}",
  ".ds-badge{display:inline-block;padding:2px 5px;border-radius:99px;background:#d9efff;color:#0c75a5;font-size:8px;font-weight:900}.ds-badge.sub{background:#e4eeff;color:#305da7}.ds-roster-extra{display:block;font-size:8px;color:#758d9e;margin-top:3px}.player[data-go-player]{cursor:pointer}.player[data-go-player]:focus-visible{outline:3px solid #0aa5c9;outline-offset:2px;border-radius:8px}",
  "@media(max-width:370px){.ds-grid{grid-template-columns:1fr}.ds-pin{font-size:6px;max-width:68px}}"
  ].join("");document.head.appendChild(s);}
@@ -80,18 +81,22 @@ window.skwsRenderDsPublishedPlan=function(plan,options={}){
   .map(p=>[normalize(p?.name),String(p?.avatar||"").trim()])
   .filter(([name,url])=>name&&/^(?:https?:\/\/|data:image\/)/i.test(url)));
  if(roster){
-  roster.innerHTML=plan.roster.map((r,i)=>{
+  const lang=options.language||"es",labels=({es:["Escuadrón principal","Escuadrón de reserva","Buscar jugador"],en:["Main squad","Reserve squad","Search player"],de:["Hauptstaffel","Reservestaffel","Spieler suchen"]})[lang]||["Main squad","Reserve squad","Search player"];
+  const renderPlayer=(r,i)=>{
    const fallback=String(i+1).padStart(2,"0"),avatar=avatars.get(normalize(r.name));
    const portrait=avatar
     ?'<span class="player__n player__avatar"><img class="ds-profile-photo" src="'+esc(avatar)+'" alt="" loading="lazy" decoding="async" data-fallback="'+fallback+'"></span>'
     :'<span class="player__n">'+fallback+'</span>';
    return '<div class="player" data-go-player="'+esc(r.name)+'" role="button" tabindex="0" aria-label="⌖ '+esc(r.name)+' · mapa">'+portrait+'<span class="player__name">'+esc(r.name)+
     '<span class="ds-roster-extra"><span class="ds-badge '+(r.role==="sub"?"sub":"")+'">'+
-    esc(r.role==="sub"?t[4]:t[3])+'</span>'+(r.power==null?"":" · "+esc(r.power)+"M")+
+    esc(r.role==="sub"?"Sub":"Starter")+'</span>'+(r.power==null||!Number.isFinite(Number(r.power))?"":" · THP "+esc(Number(r.power).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})))+
     (r.role==="sub"&&subOf.has(normalize(r.name))?" · F1: "+esc(B[subOf.get(normalize(r.name))][0]):"")+
     (r.role==="sub"&&subOf2.has(normalize(r.name))?" · F2: "+esc(B[subOf2.get(normalize(r.name))][0]):"")+
     '</span></span></div>';
-  }).join("");
+  };
+  roster.classList.add("ds-squad-roster");
+  roster.innerHTML='<input class="ds-roster-search" type="search" aria-label="'+esc(labels[2])+'" placeholder="'+esc(labels[2])+'">'+["starter","sub"].map((role,i)=>{const members=plan.roster.filter(r=>role==="sub"?r.role==="sub":r.role!=="sub");return '<section class="ds-squad '+role+'"><header class="ds-squad-head"><div><strong>'+(i?"SUB":"STARTER")+'</strong><small>'+esc(labels[i])+'</small></div><b>'+members.length+'/'+(i?10:20)+'</b></header><div class="ds-squad-list">'+members.map(renderPlayer).join("")+'</div></section>';}).join("");
+  roster.querySelector(".ds-roster-search").addEventListener("input",e=>{const q=normalize(e.target.value);roster.querySelectorAll("[data-go-player]").forEach(el=>el.hidden=!normalize(el.dataset.goPlayer).includes(q));});
   // Keep the roster usable even if a profile photo has been removed.
   roster.querySelectorAll(".ds-profile-photo").forEach(img=>img.addEventListener("error",()=>{
    const circle=img.parentElement;if(!circle)return;
