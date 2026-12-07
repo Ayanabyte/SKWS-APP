@@ -46,7 +46,7 @@ function moveFriday(offset){
  populateFridayDates(isoLocalDate(date));loadDraft();
 }
 const teamTime=team=>team==="A"?"18:00":"09:00";
-function fresh(){const savedLanguage=localStorage.getItem("skws-language");return {version:1,battle_date:$("battleDate").value,team:$("team").value,serverTime:teamTime($("team").value),templateName:"Operación Faraón",keyword:"ANUBIS",leader:"",alternate:"",language:(["es","en","de"].includes(savedLanguage)?savedLanguage:"es"),baseMapDataUrl:"",roster:[],phase1:{H1:[],H2:[],H3:[],H4:[],HUB:[]},phase2:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],SILO:[],ARSENAL:[],MERC:[]},missions:{INFO:[],REF1:[],REF2:[]},subs:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],REF1:[],REF2:[]},subsPhase2:{H1:[],H2:[],H3:[],H4:[],SILO:[],ARSENAL:[],MERC:[],HUB:[],INFO:[],REF1:[],REF2:[]}};}
+function fresh(){const savedLanguage=localStorage.getItem("skws-language");return {version:1,battle_date:$("battleDate").value,team:$("team").value,serverTime:teamTime($("team").value),templateName:"Operation Pharaoh",keyword:"ANUBIS",leader:"",alternate:"",language:(["es","en","de"].includes(savedLanguage)?savedLanguage:"es"),baseMapDataUrl:"",roster:[],phase1:{H1:[],H2:[],H3:[],H4:[],HUB:[]},phase2:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],SILO:[],ARSENAL:[],MERC:[]},missions:{INFO:[],REF1:[],REF2:[]},subs:{H1:[],H2:[],H3:[],H4:[],HUB:[],INFO:[],REF1:[],REF2:[]},subsPhase2:{H1:[],H2:[],H3:[],H4:[],SILO:[],ARSENAL:[],MERC:[],HUB:[],INFO:[],REF1:[],REF2:[]}};}
 function canonical(raw){
  const key=normal(raw);
  const aliases={};
@@ -1243,7 +1243,7 @@ async function copyText(id){const text=$(id).value;try{await navigator.clipboard
 async function saveDraft(published=false){
  if(busy)return false;busy=true;for(const b of ["publishPlan","saveDraftPlan","saveDraftBottom"])$(b).disabled=true;
  try{await refreshOther();await refreshOfficialTHP({render:false});if(published){const {errors}=validate();if(errors.length)throw new Error("Revisa los avisos antes de publicar: "+errors[0]);}
-  state.battle_date=$("battleDate").value;state.team=$("team").value;state.serverTime=teamTime(state.team);state.templateName=$("templateName").value.trim()||"Operación Faraón";state.keyword=$("keyword").value.trim();state.leader=$("leader").value;state.alternate=$("alternate").value;state.language=$("language").value;
+  state.battle_date=$("battleDate").value;state.team=$("team").value;state.serverTime=teamTime(state.team);state.templateName=$("templateName").value.trim()||"Operation Pharaoh";state.keyword=$("keyword").value.trim();state.leader=$("leader").value;state.alternate=$("alternate").value;state.language=$("language").value;
   const payload={battle_date:state.battle_date,team:state.team,draft:JSON.parse(JSON.stringify(state)),updated_at:new Date().toISOString()};
   if(published){payload.published=JSON.parse(JSON.stringify(state));payload.published_at=new Date().toISOString();}
   const {error}=await sb.from("skws_plans").upsert(payload,{onConflict:"battle_date,team"});if(error)throw error;storeLocal();await loadSavedDrafts().catch(e=>console.warn('Listado de borradores DS:',e));
