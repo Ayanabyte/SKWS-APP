@@ -5,7 +5,7 @@ const copy={
  es:{step:"Paso",back:"← Atrás",next:"Siguiente →",finish:"Revisar estrategia →",steps:[
   ["✦","Bienvenida al Strategy Wizard","Te acompañaré paso a paso. Solo tendrás que completar la zona iluminada y pulsar Siguiente.","Puedes cambiar al editor avanzado cuando quieras."],
   ["◷","Configura la batalla","Elige viernes, Team A o B, idioma, nombre de la operación, palabra clave y responsables.","Los nombres y la palabra clave también se pueden escribir manualmente."],
-  ["＋","Añade los participantes","Sube capturas, añade jugadores manualmente o abre “Importar lista por texto”.","Comprueba que cada persona aparezca una sola vez."],
+  ["＋","Pega los participantes","Pega la lista con un jugador por línea, indica titular o suplente y pulsa “Comprobar texto”.","Revisa la vista previa antes de confirmar los participantes."],
   ["♟","Revisa titulares y suplentes","Confirma quién ocupa una de las 20 plazas y quién queda como suplente.","El contador debe mostrar como máximo 20 titulares."],
   ["Ⅰ","Construye la Fase 1","Distribuye los titulares entre hospitales y Science Hub. Puedes crear una propuesta automática.","Toca un edificio del mapa para modificar su equipo."],
   ["◆","Misiones y suplentes","Asigna Info Center y refinerías, y el destino de cada suplente para la Fase 1.","Las misiones especiales no consumen una plaza adicional."],
@@ -15,7 +15,7 @@ const copy={
  en:{step:"Step",back:"← Back",next:"Next →",finish:"Review strategy →",steps:[
   ["✦","Welcome to the Strategy Wizard","I will guide you one step at a time. Complete the highlighted area and press Next.","You can switch to the Advanced Editor at any time."],
   ["◷","Set up the battle","Choose the Friday, Team A or B, language, operation name, keyword and callers.","Operation names and keywords remain editable."],
-  ["＋","Add participants","Upload screenshots, add players manually or open the text importer.","Make sure every player appears only once."],
+  ["＋","Paste participants","Paste one player per line, mark each as starter or substitute, then press “Check text”.","Review the preview before confirming the participants."],
   ["♟","Review starters and substitutes","Confirm who takes one of the 20 places and who remains a substitute.","The counter should show no more than 20 starters."],
   ["Ⅰ","Build Phase 1","Distribute starters across hospitals and Science Hub, or create an automatic proposal.","Tap a map building to edit its team."],
   ["◆","Missions and substitutes","Assign Info Center, refineries and every substitute's Phase 1 destination.","Special missions do not consume an extra place."],
@@ -25,7 +25,7 @@ const copy={
  de:{step:"Schritt",back:"← Zurück",next:"Weiter →",finish:"Strategie prüfen →",steps:[
   ["✦","Willkommen beim Strategy Wizard","Ich begleite dich Schritt für Schritt. Fülle den markierten Bereich aus und klicke Weiter.","Du kannst jederzeit zum erweiterten Editor wechseln."],
   ["◷","Kampf einrichten","Wähle Freitag, Team A oder B, Sprache, Operationsname, Codewort und Verantwortliche.","Operationsname und Codewort bleiben frei editierbar."],
-  ["＋","Teilnehmer hinzufügen","Lade Screenshots hoch, füge Spieler manuell hinzu oder nutze den Textimport.","Jeder Spieler darf nur einmal erscheinen."],
+  ["＋","Teilnehmer einfügen","Füge einen Spieler pro Zeile ein, markiere Stamm- oder Ersatzspieler und prüfe den Text.","Prüfe die Vorschau, bevor du die Teilnehmer bestätigst."],
   ["♟","Stamm- und Ersatzspieler prüfen","Bestätige die 20 Plätze und die Ersatzspieler.","Der Zähler darf höchstens 20 Stammspieler anzeigen."],
   ["Ⅰ","Phase 1 erstellen","Verteile Spieler auf Hospitale und Wissenschaftszentrum oder erstelle einen Vorschlag.","Tippe auf ein Gebäude, um das Team zu bearbeiten."],
   ["◆","Missionen und Ersatzspieler","Weise Info Center, Raffinerien und Phase-1-Ziele der Ersatzspieler zu.","Sondermissionen belegen keinen zusätzlichen Platz."],
