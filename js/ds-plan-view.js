@@ -90,13 +90,14 @@ window.skwsRenderDsPublishedPlan=function(plan,options={}){
    return '<div class="player" data-go-player="'+esc(r.name)+'" role="button" tabindex="0" aria-label="⌖ '+esc(r.name)+' · mapa">'+portrait+'<span class="player__name">'+esc(r.name)+
     '<span class="ds-roster-extra"><span class="ds-badge '+(r.role==="sub"?"sub":"")+'">'+
     esc(r.role==="sub"?"Sub":"Starter")+'</span>'+(r.power==null||!Number.isFinite(Number(r.power))?"":" · THP "+esc(Number(r.power).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})))+
+    (r.role!=="sub"?" · "+["phase1","phase2"].map((ph,i)=>{const k=Object.keys(plan[ph]||{}).find(k=>(plan[ph][k]||[]).some(n=>normalize(n)===normalize(r.name)));return k&&B[k]?"F"+(i+1)+": "+esc(B[k][0]):"";}).filter(Boolean).join(" · "):"")+
     (r.role==="sub"&&subOf.has(normalize(r.name))?" · F1: "+esc(B[subOf.get(normalize(r.name))][0]):"")+
     (r.role==="sub"&&subOf2.has(normalize(r.name))?" · F2: "+esc(B[subOf2.get(normalize(r.name))][0]):"")+
     '</span></span></div>';
   };
   roster.classList.add("ds-squad-roster");
   roster.innerHTML='<input class="ds-roster-search" type="search" aria-label="'+esc(labels[2])+'" placeholder="'+esc(labels[2])+'">'+["starter","sub"].map((role,i)=>{const members=plan.roster.filter(r=>role==="sub"?r.role==="sub":r.role!=="sub");return '<section class="ds-squad '+role+'"><header class="ds-squad-head"><div><strong>'+(i?"SUB":"STARTER")+'</strong><small>'+esc(labels[i])+'</small></div><b>'+members.length+'/'+(i?10:20)+'</b></header><div class="ds-squad-list">'+members.map(renderPlayer).join("")+'</div></section>';}).join("");
-  roster.querySelector(".ds-roster-search").addEventListener("input",e=>{const q=normalize(e.target.value);roster.querySelectorAll("[data-go-player]").forEach(el=>el.hidden=!normalize(el.dataset.goPlayer).includes(q));});
+  roster.querySelector(".ds-roster-search").addEventListener("input",e=>{const q=normalize(e.target.value);roster.querySelectorAll(".player").forEach(el=>el.hidden=!normalize(el.querySelector(".player__name")?.firstChild?.textContent).includes(q));});
   // Keep the roster usable even if a profile photo has been removed.
   roster.querySelectorAll(".ds-profile-photo").forEach(img=>img.addEventListener("error",()=>{
    const circle=img.parentElement;if(!circle)return;
