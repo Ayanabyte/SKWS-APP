@@ -20,8 +20,8 @@ function installStyle(){if($("dsPlanCss"))return;const s=document.createElement(
  s.textContent=[
  ".ds-head{border:1px solid #d8b76f;border-radius:14px;background:linear-gradient(135deg,#083e5a,#0a7495);padding:13px;color:#fff9e4;margin:7px 0 13px;box-shadow:0 6px 14px rgba(4,45,65,.17)}",
  ".ds-head strong{display:block;font:900 17px/1.15 Georgia,serif}.ds-head small{display:block;margin-top:6px;font-size:9px;color:#bfeef4;font-weight:800}",
- ".ds-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:1px solid #dec38b;background:#f1e3c7;border-radius:13px;padding:4px;margin:10px 0}",
- ".ds-switch button{border:0;background:transparent;padding:9px 4px;border-radius:9px;color:#46677b;font-size:9px;font-weight:900;line-height:1.15}.ds-switch button.active{background:linear-gradient(135deg,#0785ae,#0eb3c6);color:white}.ds-switch button[data-phase=final].active{background:#a13b44}",
+ ".ds-switch{display:grid;grid-template-columns:1fr;gap:4px;border:1px solid #dec38b;background:#f1e3c7;border-radius:13px;padding:4px;margin:10px 0}",
+ ".ds-switch button{border:0;background:transparent;padding:15px 8px;min-height:48px;width:100%;border-radius:9px;color:#46677b;font-size:14px;font-weight:900;line-height:1.15}.ds-switch button.active{background:linear-gradient(135deg,#0785ae,#0eb3c6);color:white}.ds-switch button[data-phase=final].active{background:#a13b44}",
  ".ds-help{font-size:11px;line-height:1.5;color:#4e6d7d;background:#eaf8fc;border-left:4px solid #13a8c0;border-radius:9px;padding:10px;margin-bottom:10px}",
  ".ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ds-card{padding:9px;border:1px solid #e0c590;border-radius:11px;background:#fffdfa;scroll-margin-top:80px}.ds-card.focus{border:2px solid #0e9fc1}.ds-card[data-go-map]{cursor:pointer;transition:background .15s}.ds-card[data-go-map]:focus-visible{outline:3px solid #12b4d0;outline-offset:2px}.ds-card[data-go-map]:active{background:#e9f8fa}",
  ".ds-card.ds-card-target{outline:2px solid #09d2f2;outline-offset:2px;box-shadow:0 0 15px #09d2f288;animation:dsCardGlow 1s ease-in-out 3}@keyframes dsCardGlow{50%{box-shadow:0 0 24px #09d2f2}}@media(prefers-reduced-motion:reduce){.ds-card.ds-card-target{animation:none}}",
@@ -30,6 +30,7 @@ function installStyle(){if($("dsPlanCss"))return;const s=document.createElement(
  ".ds-call{border:2px solid #b75b58;background:#fff0e8;color:#803838;border-radius:12px;padding:13px;margin:12px 0;text-align:center}.ds-call strong{display:block;font:bold 26px/1.15 Georgia,serif;letter-spacing:.1em;margin:8px 0}",
  ".map-wrap.ds-public-map{display:block!important;padding:0;min-height:0!important;background:#d89258}.ds-board{position:relative;aspect-ratio:1200/850;width:100%;overflow:hidden}.ds-board img{display:block;width:100%;height:100%;max-height:none!important;object-fit:fill;cursor:default!important}",
  ".ds-pin{position:absolute;transform:translate(-50%,-50%);padding:3px;border-radius:7px;border:1px solid #e9c86c;background:rgba(5,38,59,.94);color:white;font-size:7px;font-weight:900;line-height:1.1;max-width:77px;min-width:42px;z-index:2}.ds-pin.active{background:#087fb2;border:2px solid white;z-index:4}.ds-pin.target{outline:3px solid #09d2f2;outline-offset:3px;border:2px solid #fff4a0;box-shadow:0 0 0 7px rgba(9,212,239,.26),0 0 20px #09314b}.ds-pin small{display:block;color:#75e6ff;margin-top:2px}.ds-map-hint{background:#0b3452;color:#ebfaff;padding:7px 9px;font-size:9px;text-align:center}.ds-map-hint strong{color:#ffefab}",
+ "#dsPublishedPosters[data-active-phase=phase1] [data-poster-phase=phase2],#dsPublishedPosters[data-active-phase=phase2] [data-poster-phase=phase1],#dsPublishedPosters[data-active-phase=final]{display:none!important}.ds-poster-grid{grid-template-columns:1fr!important}",
  ".ds-poster-section{margin-top:13px;padding:10px;background:linear-gradient(140deg,#fff6db,#eff8f9);border:1px solid #dabd76;border-radius:13px}",
  ".ds-poster-title{font-weight:950;font-size:13px;color:#11536d;margin:0 0 9px}",
  ".ds-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.ds-poster-card{background:#fff;border:1px solid #d0b87f;border-radius:12px;overflow:hidden;box-shadow:0 5px 13px rgba(15,45,63,.12)}",
@@ -59,7 +60,7 @@ async function showPublishedPosters(plan,locale){
   }
   if(token!==posterRun)return;
   area.innerHTML='<h3 class="ds-poster-title">⚔️ '+esc(captions[0])+' / '+esc(captions[1])+'</h3>'+
-   '<div class="ds-poster-grid">'+items.map(item=>'<article class="ds-poster-card"><h3>'+esc(item.caption)+'</h3><img src="'+esc(item.url)+'" alt="'+esc(item.caption)+'" data-zoom="'+esc(item.phase)+'"><div class="ds-poster-actions"><a href="'+esc(item.url)+'" download="SKWS-DS-'+esc(plan.team)+'-'+esc(plan.battle_date)+'-'+esc(item.phase)+'.png">↓ PNG</a></div></article>').join("")+'</div>';
+   '<div class="ds-poster-grid">'+items.map(item=>'<article class="ds-poster-card" data-poster-phase="'+esc(item.phase)+'"><h3>'+esc(item.caption)+'</h3><img src="'+esc(item.url)+'" alt="'+esc(item.caption)+'" data-zoom="'+esc(item.phase)+'"><div class="ds-poster-actions"><a href="'+esc(item.url)+'" download="SKWS-DS-'+esc(plan.team)+'-'+esc(plan.battle_date)+'-'+esc(item.phase)+'.png">↓ PNG</a></div></article>').join("")+'</div>';
   area.querySelectorAll("[data-zoom]").forEach(img=>img.onclick=()=>{
    const url=items.find(item=>item.phase===img.dataset.zoom)?.url;
    const lightbox=$("mapLightbox"),image=$("mapLightboxImage");
@@ -146,7 +147,10 @@ window.skwsRenderDsPublishedPlan=function(plan,options={}){
    (phase!=="final"&&subMap?.[k]?.length?'<div class="ds-person sub"><strong>'+esc(t[4])+":</strong></div>"+list(subMap[k],true,phase):"")+
    (phase==="phase2"&&["ARSENAL","INFO","MERC","HUB"].includes(k)?'<div class="ds-person mission">↔ '+esc(B[{"ARSENAL":"INFO","INFO":"ARSENAL","MERC":"HUB","HUB":"MERC"}[k]][0])+'</div>':"")+
    '</article>').join("")+'</div>'+(phase==="phase1"?'<div class="ds-brief">'+esc(t[13])+'</div>':"");
-  strategy.querySelectorAll(".ds-switch button").forEach(b=>b.onclick=()=>{phase=b.dataset.phase;focus=phase==="final"?"SILO":"H1";draw();});
+  const phaseSelector=strategy.querySelector(".ds-switch");
+  const previousSelector=$("dsPhaseSelector");if(previousSelector)previousSelector.remove();
+  phaseSelector.id="dsPhaseSelector";map.before(phaseSelector);
+  phaseSelector.querySelectorAll("button").forEach(b=>b.onclick=()=>{phase=b.dataset.phase;focus=phase==="final"?"SILO":"H1";draw();});
   map.classList.add("ds-public-map");
   map.innerHTML='<div class="ds-board"><img src="'+esc(mapImage)+'" alt="Desert Storm battlefield">'+keys.map(k=>'<button type="button" class="ds-pin '+(focus===k?"active":"")+'" style="left:'+B[k][2]+'%;top:'+B[k][3]+'%" data-bld="'+k+'">'+esc(B[k][0].replace("Field Hospital ","H").replace("Oil Refinery ","Ref "))+'<small>'+(phase==="final"?"!":(phase==="phase1"&&!P1.includes(k)?plan.missions?.[k]?.length||0:data[k]?.length||0)+((subMap[k]||[]).length?" · 🔵"+subMap[k].length:""))+'</small></button>').join("")+'</div><div class="ds-map-hint">'+esc(t[9])+'</div>';
   strategy.querySelectorAll("[data-go-map]").forEach(card=>{
@@ -166,6 +170,7 @@ window.skwsRenderDsPublishedPlan=function(plan,options={}){
 
   });
   if($("summaryMap"))$("summaryMap").textContent="✓";
+  const posters=$("dsPublishedPosters");if(posters){posters.dataset.activePhase=phase;posters.hidden=phase==="final";}
  }
  if(roster){
   roster.querySelectorAll("[data-go-player]").forEach(card=>{
