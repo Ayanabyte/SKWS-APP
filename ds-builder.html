@@ -202,6 +202,7 @@ body.wizard-active #tab-plan .phase-switch button.active{flex:1;width:100%}
 body.wizard-active[data-wizard-step="5"] #tab-plan>.actions,body.wizard-active[data-wizard-step="7"] #tab-plan>.actions,body.wizard-active[data-wizard-step="8"] #tab-plan>.actions{display:none!important}
 body.wizard-active[data-wizard-step="9"] #tab-publish>.section,body.wizard-active[data-wizard-step="9"] #tab-publish>.actions{display:none!important}
 body.wizard-active .builder-mode-bar{position:static!important}
+#finalPublishActions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}#finalPublishActions .btn{width:100%;min-height:48px}body.wizard-active[data-wizard-step="10"]:not(.wizard-intro) #wizardNext{display:none!important}.delivery-glow{animation:deliveryGlow 1s ease-in-out 6;outline:2px solid #ffd45a;outline-offset:2px}@keyframes deliveryGlow{50%{box-shadow:0 0 24px #ffd45a,inset 0 0 12px #ffd45a55}}@media(prefers-reduced-motion:reduce){.delivery-glow{animation:none}}
 </style></head>
 <body>
 <header><div class="head"><a class="back" href="index.html" aria-label="Volver al inicio">‹</a><img class="brand" src="assets/logo.svg" alt="SKWS"><div class="heading"><small>SKWS · DESERT STORM COMMAND</small><h1>DS BUILDER</h1><p>Convocatoria · Mapas tácticos · Publicación</p></div></div></header>
@@ -275,11 +276,13 @@ body.wizard-active .builder-mode-bar{position:static!important}
 <section id="tab-publish" class="section" hidden>
 <div class="eyebrow">04 · COMUNICACIÓN Y PUBLICACIÓN</div><h2>Una estrategia, cuatro salidas</h2><p class="muted">El correo, el anuncio, los carteles y la pestaña DS se generan a partir de la misma estrategia.</p>
 <div id="validation" class="review-list" style="margin:15px 0"></div>
-<div class="row actions"><button type="button" class="btn" id="saveDraftBottom" hidden>💾 Guardar borrador</button><button type="button" class="btn good" id="publishPlan">🚀 Publicar en SKWS</button><a class="btn outline" href="desert-storm.html" target="_blank" rel="noopener">↗ Ver pestaña DS</a></div>
+<div class="row actions"><button type="button" class="btn" id="saveDraftBottom" hidden>💾 Guardar borrador</button></div>
 <div class="section" style="margin-top:17px;box-shadow:none"><h2>📨 Correo del juego</h2><p class="muted">Texto completo sin imágenes, con las asignaciones de ambas fases y las reglas de los Sub.</p><textarea class="output" id="mailOutput" rows="15" spellcheck="false"></textarea><div class="row actions"><button type="button" class="btn outline" id="refreshMail">↻ Regenerar</button><button type="button" class="btn" id="copyMail">Copiar correo</button></div></div>
 <div class="section" style="box-shadow:none"><h2>📢 Anuncio del juego</h2><p class="muted">Máximo 500 caracteres. Puedes editarlo; el contador se actualiza en directo.</p><textarea class="output" id="announcement" rows="5" maxlength="800" spellcheck="false"></textarea><div class="row actions"><span class="counter" id="announceCount">0/500</span><button type="button" class="btn outline" id="refreshAnnouncement">↻ Regenerar</button><button type="button" class="btn" id="copyAnnouncement">Copiar anuncio</button></div></div>
 <div class="section" style="box-shadow:none"><h2>🗺 Carteles de estrategia</h2><p class="muted">Genera imágenes verticales con el mapa, Starter, misiones verdes y Sub azules. No se suben automáticamente al juego.</p><div class="row"><button type="button" class="btn" id="poster1">Descargar Fase 1</button><button type="button" class="btn" id="poster2">Descargar Fase 2</button><button type="button" class="btn outline" id="posterCombined">Ambas fases</button></div><img class="poster-preview" id="posterPreview" hidden alt="Vista previa del cartel generado"></div>
+<div id="finalPublishActions" class="row actions"><button type="button" class="btn good" id="publishPlan">PUBLICAR</button><button type="button" class="btn gold" id="finishPlan" disabled>FINALIZAR</button></div>
 </section>
+<dialog id="finishConfirm" class="ocr-result-dialog"><h2 id="finishTitle"></h2><p id="finishQuestion"></p><div class="row actions"><button type="button" class="btn outline" id="finishNo">No</button><button type="button" class="btn good" id="finishYes">Sí</button></div></dialog>
 <dialog id="ocrResultDialog" class="ocr-result-dialog" aria-labelledby="ocrResultTitle">
   <h2 id="ocrResultTitle">Revisar participantes</h2>
   <p class="ocr-total"><strong id="ocrResultTotal">0</strong> jugadores detectados</p>
@@ -303,15 +306,17 @@ body.wizard-active .builder-mode-bar{position:static!important}
 </div>
 </main>
 <div class="builder-language-picker" id="builderLanguagePicker"><button type="button" class="builder-language-toggle" id="builderLanguageToggle" aria-label="Idioma" aria-expanded="false"><span id="builderLanguageFlag" aria-hidden="true">🇪🇸</span><span class="builder-language-chevron" aria-hidden="true">▾</span></button><div class="builder-language-menu" id="builderLanguageMenu" hidden></div></div>
-<script src="js/ds-builder-i18n.js?v=20261207-10"></script>
+<script src="js/ds-builder-i18n.js?v=20261207-11"></script>
 <script src="js/ds-builder-locales-west.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-locales-center.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-locales-east.js?v=20260925-all10-v1"></script>
-<script src="js/ds-builder-text-i18n.js?v=20261207-10"></script>
+<script src="js/ds-builder-text-i18n.js?v=20261207-11"></script>
 <script src="js/ds-builder-help-west.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-center.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-east.js?v=20260925-all10-v1"></script>
-<script type="module" src="js/ds-builder.js?v=20261207-10"></script>
-<script src="js/ds-builder-wizard.js?v=20261207-10"></script>
+<script type="module" src="js/ds-builder.js?v=20261207-11"></script>
+<script src="js/ds-builder-wizard.js?v=20261207-11"></script>
 
-</body></html>
+<script>
+(function(){const $=id=>document.getElementById(id);const words={es:["PUBLICAR","FINALIZAR","¿Todo preparado?","¿Has enviado el correo, publicado el anuncio y descargado los mapas?","NO, VOLVER","SÍ, FINALIZAR"],en:["PUBLISH","FINISH","All ready?","Have you sent the mail, posted the announcement and downloaded the maps?","NO, GO BACK","YES, FINISH"],de:["VERÖFFENTLICHEN","ABSCHLIESSEN","Alles bereit?","Hast du die Nachricht gesendet, die Ankündigung veröffentlicht und die Karten heruntergeladen?","NEIN, ZURÜCK","JA, ABSCHLIESSEN"]};function labels(){const w=words[window.SKWSBuilderI18n?.language()||"es"]||words.es;["publishPlan","finishPlan","finishTitle","finishQuestion","finishNo","finishYes"].forEach((id,i)=>$(id).textContent=w[i]);}document.addEventListener("skws:languagechange",()=>queueMicrotask(labels));window.addEventListener("load",labels);$("finishPlan").onclick=()=>{labels();$("finishConfirm").showModal();};$("finishYes").onclick=()=>{location.href="desert-storm.html";};$("finishNo").onclick=()=>{$("finishConfirm").close();const panels=["mailOutput","announcement","poster1"].map(id=>$(id).closest(".section"));panels.forEach(p=>{p.classList.remove("delivery-glow");void p.offsetWidth;p.classList.add("delivery-glow");});panels[0].scrollIntoView({behavior:"smooth",block:"start"});};})();
+</script></body></html>
