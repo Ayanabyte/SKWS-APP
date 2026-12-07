@@ -15,7 +15,7 @@ let storageOwner="";
 let savedDrafts=[],members=[],memberByKey=new Map(),memberProfiles=new Map(),rosterOther=new Set(),state=null,phase="phase1",selectedBuilding="H1",proposals=[],rejectedOCR=new Map(),ocrPowerReadings=new Map(),ocrWorker=null,currentTab="setup",busy=false,acceptBusy=false,ocrHasRead=false;
 const normal=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f\u0640]/g,"").replace(/[ᓚᘏᗢ]/g,"").replace(/[^\p{L}\p{N}]+/gu,"");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const number=value=>Number(value||0).toLocaleString("es-ES",{maximumFractionDigits:1});
+const number=value=>Number(value||0).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
 let noticeTimer=null;
 function notice(msg,type="info"){
  const item=$("message");if(!item)return;
