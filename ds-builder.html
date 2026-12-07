@@ -169,7 +169,7 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 }
 
 </style>
-<link rel="stylesheet" href="skws-galactic.css?v=20261207-1">
+<link rel="stylesheet" href="skws-galactic.css?v=20261207-2">
 </head>
 <body>
 <header><div class="head"><a class="back" href="index.html" aria-label="Volver al inicio">‹</a><img class="brand" src="assets/logo.svg" alt="SKWS"><div class="heading"><small>SKWS · DESERT STORM COMMAND</small><h1>DS BUILDER</h1><p>Convocatoria · Mapas tácticos · Publicación</p></div></div></header>
@@ -177,6 +177,13 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <div id="gate" class="notice info">Comprobando tu acceso al centro de administración…</div>
 <div id="app" hidden>
 <div id="message" class="notice app-toast" role="status" aria-live="polite" hidden></div>
+<div class="builder-mode-bar" aria-label="Builder mode"><button type="button" class="builder-mode active" id="guidedMode">✦ Guided Wizard</button><button type="button" class="builder-mode" id="advancedMode">Advanced Editor</button></div>
+<aside class="strategy-wizard" id="strategyWizard" hidden aria-live="polite" aria-label="Strategy Wizard">
+  <div class="wizard-progress"><span id="wizardStepLabel"></span><span id="wizardPercent"></span></div>
+  <div class="wizard-track"><span id="wizardTrackFill"></span></div>
+  <div class="wizard-content"><span class="wizard-icon" id="wizardIcon" aria-hidden="true">✦</span><div><h2 id="wizardTitle"></h2><p id="wizardText"></p><p class="wizard-tip" id="wizardTip"></p></div></div>
+  <div class="wizard-actions"><button type="button" class="btn outline" id="wizardBack">← Back</button><button type="button" class="btn outline" id="wizardAuto" hidden></button><button type="button" class="btn gold" id="wizardNext">Next →</button></div>
+</aside>
 <nav class="steps" aria-label="Pasos del editor">
 <button type="button" class="active" data-tab="setup">01 · JORNADA</button><button type="button" data-tab="roster">02 · EQUIPO</button><button type="button" data-tab="plan">03 · MAPA</button><button type="button" data-tab="publish">04 · PUBLICAR</button>
 </nav>
@@ -280,5 +287,6 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <script src="js/ds-builder-help-center.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-east.js?v=20260925-all10-v1"></script>
 <script type="module" src="js/ds-builder.js?v=20261102-compact-roster-detected-role-v16"></script>
+<script src="js/ds-builder-wizard.js?v=20261207-1"></script>
 
 </body></html>
