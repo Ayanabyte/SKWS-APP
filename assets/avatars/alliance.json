@@ -1,0 +1,1105 @@
+{
+  "name": "Skywalkers",
+  "tag": "Skws",
+  "serverId": 1858,
+  "leaderName": "Schindiiiˢᵏʷˢ",
+  "curMember": 97,
+  "maxMember": 100,
+  "power": 17838102977,
+  "armyKill": 196619700,
+  "heroPowerSum": 4660683075,
+  "armyPowerSum": 2679026907,
+  "updatedAt": "2026-12-07T22:40:35.253130+00:00",
+  "roster": [
+    {
+      "uid": "bvlg4_oIglk0nLX8SRDxIg",
+      "name": "Basslineᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 197433779,
+      "kills": 143234,
+      "hqLevel": 32,
+      "metrics": {
+        "armyPower": 70241256
+      }
+    },
+    {
+      "uid": "aGi4_iiKMx08zwiE-8Vrcw",
+      "name": "AnnoraX",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 197613882,
+      "kills": 1285840,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 117369643,
+        "armyPower": 48750002
+      }
+    },
+    {
+      "uid": "ihx3devMwy-AoDUpOG3KEw",
+      "name": "Saschmasterˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 217843715,
+      "kills": 776564,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 117351056,
+        "armyPower": 65154876
+      }
+    },
+    {
+      "uid": "ismDn1v76AUWnUIktVtiGQ",
+      "name": "Jimmy ᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 222612353,
+      "kills": 1694600,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 125093235,
+        "armyPower": 60937353
+      }
+    },
+    {
+      "uid": "CMvfB-L9HbgLNuAUaSGlqQ",
+      "name": "Silviu ᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 160498504,
+      "kills": 549160,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 111096965,
+        "armyPower": 17507805
+      }
+    },
+    {
+      "uid": "y-T-8zQxwVa9jd5fU8r2FA",
+      "name": "JR the shunned",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 153125243,
+      "kills": 390130,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "0MsmeFjTLAs4Cw0JKCoJHQ",
+      "name": "SovKiPeu",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 177526086,
+      "kills": 3765644,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 119620025,
+        "armyPower": 25373682
+      }
+    },
+    {
+      "uid": "hmIlLhUUoNmJohlk1ioNeA",
+      "name": "nienettˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 226489263,
+      "kills": 2621501,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 148771002,
+        "armyPower": 35888577
+      }
+    },
+    {
+      "uid": "WQHnsfBl9HAoMQhxDGrB2A",
+      "name": "Denso Pingu 161",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 156613812,
+      "kills": 3055458,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "WEXhsA6lKm-SkqZ1v0eAIQ",
+      "name": "Hannibal Al Ifriqi",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 156457838,
+      "kills": 1291122,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "YH7RwaHVuD-CaknQdRWnGg",
+      "name": "BarryTheBelson",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 199488219,
+      "kills": 670664,
+      "hqLevel": 30,
+      "metrics": {
+        "armyPower": 63249741
+      }
+    },
+    {
+      "uid": "usavMBDLKDRQmxGlxTw2Ng",
+      "name": "Bola7ad ᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 200234191,
+      "kills": 6912996,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 117588674,
+        "armyPower": 49207602
+      }
+    },
+    {
+      "uid": "eRusNDianrzAdHBNQwuosQ",
+      "name": "Lady Hopsiˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 202062271,
+      "kills": 1572914,
+      "hqLevel": 32,
+      "metrics": {
+        "heroPower": 114058172,
+        "armyPower": 60006798
+      }
+    },
+    {
+      "uid": "xTzKYADdlDkVtbqAmm5L1Q",
+      "name": "SSABˢᵏʷˢ",
+      "rank": 3,
+      "power": 164953042,
+      "kills": 205103,
+      "hqLevel": 31,
+      "metrics": {}
+    },
+    {
+      "uid": "MR3Nd35-hbLhsawEPsBd_w",
+      "name": "HandyPandaˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 158810452,
+      "kills": 464066,
+      "hqLevel": 31,
+      "metrics": {}
+    },
+    {
+      "uid": "uKE03v5EMw2kQM8-QZNiFw",
+      "name": "SeReNeTy",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 216881961,
+      "kills": 5064541,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 129728424,
+        "armyPower": 53101481
+      }
+    },
+    {
+      "uid": "gozj-R93YyHDpY-XbAscBg",
+      "name": "RAC ˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 206336633,
+      "kills": 223763,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 65124318
+      }
+    },
+    {
+      "uid": "2FP_1sQrP2EoXad3WQc_Yg",
+      "name": "AMILKAR WALKER",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 165025819,
+      "kills": 1385494,
+      "hqLevel": 32,
+      "metrics": {
+        "heroPower": 110678515,
+        "armyPower": 23470756
+      }
+    },
+    {
+      "uid": "50IUoLPujRK6zQ8u0oQ1mQ",
+      "name": "Jamal003",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 218119211,
+      "kills": 4104241,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 129127910,
+        "armyPower": 51888879
+      }
+    },
+    {
+      "uid": "3TzLkA37uenaceSkZQwpVQ",
+      "name": "Tempz ˢᵏʷˢ",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 189003429,
+      "kills": 241198,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "_qyJrspa7ihfF1i4NNpZEw",
+      "name": "Zaradimˢᵏʷˢ",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 186058212,
+      "kills": 2895364,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 125682835,
+        "armyPower": 23795189
+      }
+    },
+    {
+      "uid": "tZBdTEmrH0aTFlzJ3Vc7MQ",
+      "name": "MissLizzieˢᵏʷˢ",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 217229993,
+      "kills": 1950819,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 79688448
+      }
+    },
+    {
+      "uid": "y87mvCIZZyoapqmfP0fOeg",
+      "name": "xX Meister Proper Xx",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 216169832,
+      "kills": 4216344,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 136582270,
+        "armyPower": 44503316
+      }
+    },
+    {
+      "uid": "YJ2y2aIw3dzp1V3WHGh7bw",
+      "name": "Filo Peace Base",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 203376278,
+      "kills": 8194546,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 65294452
+      }
+    },
+    {
+      "uid": "sTp7mKcK__D86dKHC5Cr3g",
+      "name": "Moon 月",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 220600214,
+      "kills": 4400025,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 126077853,
+        "armyPower": 63739835
+      }
+    },
+    {
+      "uid": "Zh7OgR1Lxt6ektoVHEL6_Q",
+      "name": "Schindiiiˢᵏʷˢ",
+      "rank": 5,
+      "serverId": 1858,
+      "power": 196619230,
+      "kills": 2847510,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 113948746,
+        "armyPower": 50282200
+      }
+    },
+    {
+      "uid": "3YPDBju4t7J9_roMaUJtGw",
+      "name": "Dreadmaw",
+      "rank": 1,
+      "serverId": 1858,
+      "power": 145604802,
+      "kills": 362891,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "o7rVVhsCgP1VVMqcHRo0gg",
+      "name": "xX Karsten Xx",
+      "rank": 1,
+      "serverId": 1858,
+      "power": 166097946,
+      "kills": 4849075,
+      "hqLevel": 32,
+      "metrics": {
+        "heroPower": 120803002,
+        "armyPower": 14221845
+      }
+    },
+    {
+      "uid": "7HFIJAyXQSNvKQbOgXnwoQ",
+      "name": "Marco ooooˢᵏʷˢ",
+      "rank": 2,
+      "power": 141070777,
+      "kills": 99343,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "rSvKXT49kzfsR68HzMmDfQ",
+      "name": "Klumpfuß",
+      "rank": 2,
+      "power": 123821766,
+      "kills": 145674,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "wTzumi18-Ktp0nPd4O8aTA",
+      "name": "IonuțBogdan",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 232610726,
+      "kills": 8733532,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 124736086,
+        "armyPower": 73525335
+      }
+    },
+    {
+      "uid": "RGfY_7YbZ3ZfBEWcAIU5SA",
+      "name": "ShauwnOfTheDead",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 249332818,
+      "kills": 9793519,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 135694990,
+        "armyPower": 78028272
+      }
+    },
+    {
+      "uid": "K5Al5ELg9SMttVTru1j8Yw",
+      "name": "Davewave",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 205445621,
+      "kills": 1037941,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 64600820
+      }
+    },
+    {
+      "uid": "B6LVWgdPRX4RUkWw1LGmgQ",
+      "name": "Killergurke11",
+      "rank": 3,
+      "power": 154671770,
+      "kills": 87436,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "d6sXr8SUHa-0_ffMNiXipA",
+      "name": "Shuuk",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 145016770,
+      "kills": 209141,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "2DOQDE2sfDO6nhCSQCWHew",
+      "name": "Flokaˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 208936031,
+      "kills": 4200379,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 117716240,
+        "armyPower": 59948318
+      }
+    },
+    {
+      "uid": "PIwihU2ye1rBL3d1207FIg",
+      "name": "Rafal Soboˢᵏʷˢ",
+      "rank": 3,
+      "power": 161231091,
+      "kills": 365922,
+      "hqLevel": 31,
+      "metrics": {}
+    },
+    {
+      "uid": "szlPaDFif5HZHQCzU0On_A",
+      "name": "AlxPWarriorˢᵏʷˢ",
+      "rank": 3,
+      "power": 142770957,
+      "kills": 109992,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "y0nSi_XxEAq_Zn2xJJJCyQ",
+      "name": "naViaᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 162086058,
+      "kills": 2418423,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "mH1TcRNYo1jFIIhCoInoKA",
+      "name": "Mytheˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 221987000,
+      "kills": 789909,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 121115544,
+        "armyPower": 68882481
+      }
+    },
+    {
+      "uid": "Pn6iZre8hIZfXt3JL-BY8g",
+      "name": "Liaˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 150150123,
+      "kills": 1634911,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "IxhrkrHVHiGCCtPykY_CiA",
+      "name": "Valhalaˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 179479777,
+      "kills": 294555,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "ZFl7vMClxYjHACcsB4q-PQ",
+      "name": "Herr BERT",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 157049347,
+      "kills": 941254,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "bNTUCpnPB_kYzSxt0tsAOQ",
+      "name": "Evil Fuzion",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 179631297,
+      "kills": 1334074,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 112837074,
+        "armyPower": 34235362
+      }
+    },
+    {
+      "uid": "DXUqQ6GXGkvQtHXJjnpoLw",
+      "name": "Danubîan",
+      "rank": 3,
+      "serverId": 1844,
+      "power": 168930081,
+      "kills": 2215270,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "PMl-zPFQ42MfxwOlrGuvvA",
+      "name": "Rakeeete ˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 161694885,
+      "kills": 1225287,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "0SirYriBs-GVxC8qnojbPw",
+      "name": "Frizanteᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 234430634,
+      "kills": 6300901,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 127033218,
+        "armyPower": 72234333
+      }
+    },
+    {
+      "uid": "WpAF5yDXNw7a-JNjRjvNkQ",
+      "name": "Rasty85ˢᵏʷˢ",
+      "rank": 3,
+      "power": 158302218,
+      "kills": 79673,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "miwDxxotJMV1sOPQ3RGhYw",
+      "name": "CraZy ITA",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 185489559,
+      "kills": 16023599,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 128936601,
+        "armyPower": 20275799
+      }
+    },
+    {
+      "uid": "5H3yW8Lp2M86-N4PFU9kbQ",
+      "name": "Mephisto1793",
+      "rank": 3,
+      "power": 165666628,
+      "kills": 1483118,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "Ikais2MnENGa7WitKoF9aQ",
+      "name": "colludoᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 244888868,
+      "kills": 4044020,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 137804979,
+        "armyPower": 65210924
+      }
+    },
+    {
+      "uid": "VJUJRFdRGUkXyOA-oQzONg",
+      "name": "Florinator97",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 222869600,
+      "kills": 957052,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 119522858,
+        "armyPower": 70495722
+      }
+    },
+    {
+      "uid": "IZxv0IT-ILFQmtVtAOXieQ",
+      "name": "C77F",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 212987596,
+      "kills": 3595504,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 115958592,
+        "armyPower": 66116992
+      }
+    },
+    {
+      "uid": "bnFyeebrDmGnBkO3it6ocA",
+      "name": "Niniˢᵏʷˢ",
+      "rank": 3,
+      "power": 142265013,
+      "kills": 55625,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "cUeLNB59MrIaxNxl91diQw",
+      "name": "MeHightᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 190070660,
+      "kills": 153134,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "qlStq6wyW_qNjQgaupGopA",
+      "name": "d i d i",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 211543944,
+      "kills": 3564401,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 118036456,
+        "armyPower": 60382587
+      }
+    },
+    {
+      "uid": "3ZgCCEsuhm5Xiqx0_m-gew",
+      "name": "N6C6R6 ᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 217212490,
+      "kills": 1197736,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 119263510,
+        "armyPower": 65378135
+      }
+    },
+    {
+      "uid": "3S6G2LxjluhCtqAaG3kI3A",
+      "name": "Gabberdok",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 176255347,
+      "kills": 1083132,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "T0hcbTZFHMVXPOzswiUHPw",
+      "name": "BlueeStarsˢᵏʷˢ",
+      "rank": 3,
+      "power": 152220604,
+      "kills": 764511,
+      "hqLevel": 31,
+      "metrics": {}
+    },
+    {
+      "uid": "sfsawgtMJoLdEUxWtPOvXQ",
+      "name": "MihailaZe",
+      "rank": 3,
+      "power": 136301218,
+      "kills": 28514,
+      "hqLevel": 31,
+      "metrics": {}
+    },
+    {
+      "uid": "tP7b5zgA74_TGJ9phS9ecA",
+      "name": "ALEKSANDARˢᵏʷˢ",
+      "rank": 3,
+      "power": 139920897,
+      "kills": 131218,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "GfMk7udkamTWHDyHJ7gznw",
+      "name": "Ninchen1112",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 181912794,
+      "kills": 296024,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "NKVYuKnuE39qTMEjbCJ66w",
+      "name": "Bzdziszewo",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 202075022,
+      "kills": 2057987,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 119529663,
+        "armyPower": 50337482
+      }
+    },
+    {
+      "uid": "5c1KYtv8UkbEBQZNoXdkBA",
+      "name": "OnkelKuschel",
+      "rank": 3,
+      "power": 157931840,
+      "kills": 375686,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "v-A2EcYK1HhI3MN07vgWdQ",
+      "name": "Haraldˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 192748015,
+      "kills": 1971674,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 120405408,
+        "armyPower": 39626472
+      }
+    },
+    {
+      "uid": "gcFRgr4jD5r9demBUipT6w",
+      "name": "Dominic  u",
+      "rank": 3,
+      "power": 144750424,
+      "kills": 254861,
+      "hqLevel": 30,
+      "metrics": {}
+    },
+    {
+      "uid": "vzoydfQXNOSDSBd7978_Kw",
+      "name": "Böhse  Onkelz",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 205131898,
+      "kills": 303537,
+      "hqLevel": 32,
+      "metrics": {
+        "armyPower": 76253283
+      }
+    },
+    {
+      "uid": "cnX4ycF-CatM981tKQ7muw",
+      "name": "Markusˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 149796862,
+      "kills": 139913,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "BoiIlIrAShc_aafSThQvFA",
+      "name": "Carlos23mjˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 178344076,
+      "kills": 292248,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "onfM5NAgjkPzmACeomIo9g",
+      "name": "soapbox169ˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 222319438,
+      "kills": 1746035,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 130926633,
+        "armyPower": 55302297
+      }
+    },
+    {
+      "uid": "PwxlNhZQPKRLyX71Q0f9sQ",
+      "name": "MoH Migloᴮᴵᴿ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 156283056,
+      "kills": 3489900,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "uHjCTNSfB_bMOwE6ab7hjA",
+      "name": "BayernBuaˢᵏʷˢ",
+      "rank": 3,
+      "power": 132968969,
+      "kills": 124040,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "Om5unfarjKKxyozjSDUoXg",
+      "name": "Astridˢᵏʷˢ",
+      "rank": 3,
+      "power": 166585495,
+      "kills": 48848,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "GYYuH1lT---OaFvNKVn_nw",
+      "name": "Dörriˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 175282316,
+      "kills": 460985,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "wETlAvtMK12k7RLUvJGELg",
+      "name": "Döra",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 207531211,
+      "kills": 1255662,
+      "hqLevel": 32,
+      "metrics": {
+        "armyPower": 69892092
+      }
+    },
+    {
+      "uid": "nj8YSThEEiW-Fn-s99UofA",
+      "name": "Sergioˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 165314780,
+      "kills": 324281,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "DUBjvuPICtgHM2tQ3pE_9A",
+      "name": "G89opˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 168766330,
+      "kills": 418889,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "JfbP_t8UKSVR0CXpJtgFYA",
+      "name": "Boss Ralleˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 193281432,
+      "kills": 4630699,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 130713642,
+        "armyPower": 24458049
+      }
+    },
+    {
+      "uid": "is15m__vTCNlSyKJhzCINA",
+      "name": "Schlöki ˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 179984608,
+      "kills": 357156,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "-qE90P4w0y171jaiwYikCA",
+      "name": "ᴇTᴇ ツ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 196012238,
+      "kills": 2203822,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 126143308,
+        "armyPower": 35942711
+      }
+    },
+    {
+      "uid": "P-X4WGTtqHY5EogeutqjNA",
+      "name": "Master LeKˢᵏʷˢ",
+      "rank": 3,
+      "power": 158022164,
+      "kills": 793024,
+      "hqLevel": 31,
+      "metrics": {}
+    },
+    {
+      "uid": "Wo23z_sxENQ450Qrrkq5sw",
+      "name": "rouvˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 203242831,
+      "kills": 2143853,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 111372512,
+        "armyPower": 62320883
+      }
+    },
+    {
+      "uid": "B4dO2UylrME8S76VETc3rg",
+      "name": "ruskapunkku",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 143551429,
+      "kills": 2711939,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "8sV3N_PF-XvhfddH75Nx_Q",
+      "name": "Lizzie Pea ˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 220067387,
+      "kills": 483440,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 89180109
+      }
+    },
+    {
+      "uid": "RGhDtQUXhPVQbcGSn5pDyQ",
+      "name": "Oz of the apocalypse",
+      "rank": 3,
+      "power": 139940240,
+      "kills": 330716,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "S7d3ODyjub7dm5asn6AlLg",
+      "name": "Sven der Schreck",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 194631210,
+      "kills": 1444389,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 55583035
+      }
+    },
+    {
+      "uid": "64mlETvNpBMSajVrGXyOrw",
+      "name": "Dr Blubbˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 220596858,
+      "kills": 1216817,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 113748958,
+        "armyPower": 74502045
+      }
+    },
+    {
+      "uid": "vJqig8dSuUl8LtDw2XauAA",
+      "name": "PeterPanˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 176909991,
+      "kills": 285672,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "TxyV1nauaV8qTxRiAb54Bw",
+      "name": "Pepperpaws",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 216228578,
+      "kills": 788012,
+      "hqLevel": 32,
+      "metrics": {
+        "heroPower": 111608206,
+        "armyPower": 73355733
+      }
+    },
+    {
+      "uid": "N8b43osAukru0sy9e1UmUA",
+      "name": "Cristinaᴴᴼᴸᵃ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 150557650,
+      "kills": 247179,
+      "hqLevel": 32,
+      "metrics": {}
+    },
+    {
+      "uid": "Il_0SQhGuGR24RVksB_dqg",
+      "name": "TurbooTobseˢᵏʷˢ",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 156460044,
+      "kills": 1046588,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "sQsKJZza67rj6TxakRg77Q",
+      "name": "Narek90",
+      "rank": 3,
+      "serverId": 1858,
+      "power": 180701386,
+      "kills": 806511,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "ffIyvsHo0BV_nmw3wRnVwQ",
+      "name": "ChaosErpel 161",
+      "rank": 3,
+      "serverId": 1854,
+      "power": 160525278,
+      "kills": 822984,
+      "hqLevel": 33,
+      "metrics": {}
+    },
+    {
+      "uid": "EeUJBor_OkdRoGn-5Zkcag",
+      "name": "Seta999",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 132136369,
+      "kills": 2350835,
+      "hqLevel": 33,
+      "metrics": {
+        "armyPower": 474336
+      }
+    },
+    {
+      "uid": "jylcYlpw7LrsMsyCsEjyOg",
+      "name": "ExXosˢᵏʷˢ",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 211622357,
+      "kills": 10893030,
+      "hqLevel": 33,
+      "metrics": {
+        "heroPower": 136679778,
+        "armyPower": 37723230
+      }
+    },
+    {
+      "uid": "-h11wX7mD46xbZxRrB_u0g",
+      "name": "Niek Langisˢᵏʷˢ",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 201032203,
+      "kills": 5294366,
+      "hqLevel": 32,
+      "metrics": {
+        "armyPower": 70405956
+      }
+    },
+    {
+      "uid": "epMH-euVPYK5ZjzZ1Lr4KQ",
+      "name": "Bedraloςˢᵏʷˢ",
+      "rank": 4,
+      "serverId": 1858,
+      "power": 186416498,
+      "kills": 2991632,
+      "hqLevel": 34,
+      "metrics": {
+        "heroPower": 117320492,
+        "armyPower": 32925703
+      }
+    }
+  ]
+}
