@@ -2,6 +2,7 @@
 "use strict";
 const groups={"nav":["Convocatoria · Mapas tácticos · Publicación","☁ Recuperar DS guardado","01 · JORNADA","02 · EQUIPO","03 · MAPA","04 · PUBLICAR"],"setup":["Preparar jornada","Fecha de Desert Storm","Fuerza especial","Hora del servidor","Nombre de la estrategia","Palabra clave · Último Asalto","Responsable de la orden","Responsable alternativo","Idioma del correo y anuncio","Mapa personalizado (opcional)","↻ Cargar jornada","⧉ Copiar estrategia anterior","💾 Guardar borrador","Elegir plantilla guardada","↙ Cargar plantilla","☆ Guardar como plantilla"],"roster":["Participantes y suplentes","📸 Importar capturas de «Seleccionar participantes»","🔎 Leer participantes con OCR","Importar nombres del DS anterior","Resultado de las capturas","✓ Miembros identificados","✓ Aceptar todos los identificados","⚠ Lecturas por revisar","Miembro de SKWS","Inscripción","B izquierda · Titular","B derecha · Suplente","THP (M), opcional","＋ Añadir jugador que falta","Fragmentos de OCR no reconocidos","Cerrar revisión","🧾 Comprobar capturas · Team A · 25/09","🔎 Ver los jugadores que faltan","Elegir miembro de SKWS","＋ Añadir jugador","Continuar al mapa →"],"plan":["Mapa interactivo","FASE 1 · 0–10","FASE 2 · 10+","ÚLTIMO ASALTO","⚖ Repartir según poder","＋ Rellenar plazas vacías","Vaciar esta fase","Misiones y suplentes","Revisar y publicar →"],"publish":["Una estrategia, cuatro salidas","🚀 Publicar en SKWS","↗ Ver pestaña DS","📨 Correo del juego","↻ Regenerar","Copiar correo","📢 Anuncio del juego","Copiar anuncio","🗺 Carteles de estrategia","Descargar Fase 1","Descargar Fase 2","Ambas fases"],"misc":["Titular","Suplente","Poder M","Tipo","Miembro oficial","B del juego","THP en millones (opcional)","Elegir titular responsable","Sin alternativo","01 · CONFIGURACIÓN","02 · CONVOCATORIA CERRADA","03 · DISTRIBUCIÓN TÁCTICA","04 · COMUNICACIÓN Y PUBLICACIÓN"]};
 const flags={"es":["🇪🇸","Español"],"en":["🇬🇧","English"],"fr":["🇫🇷","Français"],"de":["🇩🇪","Deutsch"],"ro":["🇷🇴","Română"],"pt":["🇵🇹","Português"],"uk":["🇺🇦","Українська"],"it":["🇮🇹","Italiano"],"pl":["🇵🇱","Polski"],"tr":["🇹🇷","Türkçe"]};
+const visibleLocales=new Set(["es","en","de"]);
 const dictionaries={es:{}};
 for(const v of Object.values(groups))for(const key of v)dictionaries.es[key]=key;
 const original=new WeakMap(),optionsOriginal=new WeakMap();
@@ -53,7 +54,7 @@ function walk(root){
 function render(){document.documentElement.lang=lang;if(flag)flag.textContent=flags[lang][0];if(btn){btn.title=flags[lang][1];btn.setAttribute("aria-label",flags[lang][1]);}walk(document.body);}
 function close(){if(menu)menu.hidden=true;if(btn)btn.setAttribute("aria-expanded","false");}
 function setLanguage(value){
- if(!flags[value]||!dictionaries[value])return;
+ if(!visibleLocales.has(value)||!flags[value]||!dictionaries[value])return;
  lang=value;try{localStorage.setItem("skws-language",lang);}catch{}
  render();close();document.dispatchEvent(new CustomEvent("skws:languagechange",{detail:{lang}}));
  document.dispatchEvent(new Event("skws-language-change"));
@@ -68,9 +69,9 @@ function position(){
 function start(){
  btn=document.getElementById("builderLanguageToggle");menu=document.getElementById("builderLanguageMenu");flag=document.getElementById("builderLanguageFlag");if(!btn||!menu)return;
  const saved=localStorage.getItem("skws-language");
- lang=flags[saved]&&dictionaries[saved]?saved:"es";
+ lang=visibleLocales.has(saved)&&flags[saved]&&dictionaries[saved]?saved:"es";
  for(const [code,[emoji,name]] of Object.entries(flags)){
-  if(!dictionaries[code])continue;
+  if(!visibleLocales.has(code)||!dictionaries[code])continue;
   const item=document.createElement("button");item.type="button";item.className="builder-locale-option";
   item.dataset.locale=code;item.textContent=emoji+" "+name;menu.appendChild(item);
  }
