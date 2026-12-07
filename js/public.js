@@ -1,0 +1,3 @@
+import {sb,requireConfigured} from "./client.js";
+const picker=document.getElementById("plans"),status=document.getElementById("status");
+try{requireConfigured();const {data,error}=await sb.from("skws_plans").select("battle_date,team,published,published_at").not("published","is",null).order("battle_date",{ascending:false}).limit(30);if(error)throw error;picker.replaceChildren(...data.map((r,i)=>new Option(r.battle_date+" · Team "+r.team,String(i))));const render=()=>{const p=data[Number(picker.value)];if(p)window.skwsRenderDsPublishedPlan(p.published,{language:"es"});};picker.onchange=render;if(data.length)render();else status.textContent="Todavía no hay estrategias publicadas.";}catch(e){status.textContent=e.message;}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5473"><title>SKWS · DS Strategy Builder</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+:root{--ink:#163f5a;--muted:#647b89;--nile:#078eac;--nile2:#11b9d2;--gold:#d9a631;--cream:#fff9ec;--paper:#fffdf6;--line:#e1c982;--warn:#a33442;--good:#227b55;--shadow:0 14px 34px rgba(70,51,19,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#ecd6aa}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,rgba(255,241,211,.84),rgba(240,210,160,.9)),linear-gradient(135deg,#dceff4,#f3e5bf)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{color:var(--nile)}[hidden]{display:none!important}
+header{background:linear-gradient(90deg,rgba(9,48,79,.96),rgba(10,114,146,.91)),linear-gradient(135deg,#083654,#077e9a);color:white;border-bottom:5px solid var(--gold);box-shadow:0 6px 30px rgba(19,51,66,.24)}
+.head{max-width:1190px;min-height:118px;margin:auto;display:flex;align-items:center;gap:15px;padding:13px 18px}.back{width:44px;height:44px;display:grid;place-items:center;border:2px solid #f0cf71;border-radius:50%;color:#fff;text-decoration:none;background:rgba(5,37,62,.8);font-size:30px;flex:0 0 auto}.brand{width:88px;height:76px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.38))}.heading small{font-size:10px;letter-spacing:.21em;font-weight:900;color:#ffe49b}.heading h1{margin:2px 0 0;font:900 clamp(24px,4.5vw,38px)/1.06 Georgia,serif;letter-spacing:.025em;text-shadow:0 3px 9px #0b2e44}.heading p{margin:5px 0 0;color:#cdeef2;font-size:12px;font-weight:650}
+main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px solid #d4b35a;background:#fff9dd;border-radius:13px;padding:11px 14px;color:#77531d;font-weight:750;margin:10px 0}.notice.error{border-color:#cd7b81;background:#ffeded;color:#8c2638}.notice.success{border-color:#8acbad;background:#effbf2;color:#236b4d}.notice.info{border-color:#87cbd5;background:#eefcff;color:#16566d}
+.steps{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:7px 0 17px;background:rgba(255,250,235,.96);padding:6px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.steps button{border:0;border-radius:11px;padding:12px 5px;background:transparent;color:#667e8c;font-weight:900;font-size:11px}.steps button.active{color:white;background:linear-gradient(135deg,#068eae,#126d94);box-shadow:0 4px 12px rgba(9,113,154,.25)}
+.section{background:rgba(255,251,241,.97);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:18px;margin-bottom:15px}.section h2{font:900 23px/1.15 Georgia,serif;margin:0 0 7px;color:#164966}.eyebrow{font-size:10px;font-weight:1000;letter-spacing:.17em;color:#ae7e23;text-transform:uppercase}.muted{color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.label{font-size:11px;letter-spacing:.035em;font-weight:900;color:#446179}.field input,.field select,.field textarea,textarea.output,select.member-entry{width:100%;min-width:0;min-height:45px;padding:10px 11px;border:1px solid #d8c38f;border-radius:10px;background:#fffefa;color:#173f5c;outline-color:#13a5c4}.field textarea,textarea.output{resize:vertical}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{border:1px solid #0887aa;background:linear-gradient(145deg,#12b5ca,#08769e);color:white;font-weight:900;padding:11px 14px;border-radius:11px;box-shadow:0 4px 11px rgba(8,130,162,.18)}.btn.gold{color:#4b3716;background:linear-gradient(145deg,#ffe48f,#dfae3e);border-color:#c7952d}.btn.outline{color:#146c85;background:#fffdf4;border-color:#98ced0;box-shadow:none}.btn.danger{background:#b53b49;border-color:#ab3646}.btn.good{background:#28805c;border-color:#22774c}.btn.small{font-size:12px;padding:7px 10px;border-radius:9px}.actions{margin-top:13px}.counter{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:999px;border:1px solid #b4d3d5;background:#eaf9f9;color:#12667f;font-size:12px;font-weight:900}.counter.warn{background:#ffece8;border-color:#db8d83;color:#a33040}
+.bulk-roster-import{margin:15px 0;border:2px solid #77b5c3;background:linear-gradient(135deg,#f3fbff,#fff8e5);border-radius:16px;padding:16px}.bulk-roster-import h3{font:900 19px/1.25 Georgia,serif;color:#195b75;margin:0 0 8px}.bulk-roster-import textarea{display:block;width:100%;min-height:180px;margin:8px 0;border:1px solid #b4ced3;border-radius:11px;padding:12px;resize:vertical;background:#fff;color:#193f56;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap}.bulk-examples{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.bulk-examples code{background:#fff;border:1px solid #cce3e6;border-radius:7px;padding:4px 7px;color:#225d75;font-size:12px}.bulk-replace-option{display:flex;gap:9px;align-items:flex-start;margin:10px 0;color:#375a6e;font-size:13px;line-height:1.5;cursor:pointer}.bulk-replace-option input{width:19px;height:19px;margin:1px 0 0;flex:0 0 19px;accent-color:#088eaa}.bulk-roster-import .row .btn{flex:1 1 180px}.bulk-preview-panel{padding:13px;border:1px solid #a9cdd0;border-radius:12px;background:#fff;margin:12px 0;overflow-wrap:anywhere}.bulk-preview-panel p{margin:7px 0}.bulk-preview-panel details{margin-top:12px}.bulk-preview-panel summary{cursor:pointer;font-weight:800}.bulk-preview-panel li{margin:4px 0}.bulk-preview-panel .notice{font-weight:650}.bulk-roster-import .muted:last-child{margin-bottom:0}
+.upload{margin-top:13px;border:2px dashed #75bbbf;background:linear-gradient(130deg,#f2ffff,#fff5da);border-radius:16px;padding:16px}.upload input{max-width:100%}
+.roster-stat{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.roster-list{display:grid;gap:9px;margin-top:12px}.roster-card{background:#fff;border:1px solid #e4d2a8;border-radius:13px;padding:11px;display:grid;grid-template-columns:minmax(115px,1.3fr) minmax(72px,.55fr) minmax(90px,.65fr) 34px;gap:8px;align-items:end}.roster-card.pending{border:2px solid #b9444d;background:#fff4ec}.roster-card strong{display:block;overflow-wrap:anywhere;font-size:14px}.roster-card small{display:block;color:#738a97;font-size:11px}.roster-card input,.roster-card select{width:100%;min-width:0;height:40px;padding:7px;border:1px solid #dac594;border-radius:9px;background:#fffcf5;color:#143d58}.roster-card button.remove{background:#ffedef;color:#963244;border:0;border-radius:9px;height:40px;font-size:19px}.ocr-proposals{display:grid;gap:8px}.ocr-proposal{border:2px solid #d9a651;border-radius:13px;padding:12px;background:#fff6dc;display:grid;gap:10px}.ocr-proposal.good{border-color:#9ac8af;background:#f5fff7}.ocr-proposal .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ocr-proposal select,.ocr-proposal input{width:100%;height:42px;border:1px solid #d8ba76;border-radius:9px;background:white;padding:8px;color:#163f5a}.ocr-proposal .proposal-confirm{width:20px;height:20px;flex:0 0 20px}.ocr-proposal .proposal-add{width:100%;min-height:45px;font-weight:900}.ocr-proposal .review-warn{white-space:normal;overflow-wrap:anywhere}
+.phase-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f1e0bf;border:1px solid #e1c78f;border-radius:14px;padding:5px;margin:14px 0}.phase-switch button{border:0;border-radius:10px;padding:11px 6px;background:transparent;color:#686c65;font-size:12px;font-weight:900}.phase-switch button.active{color:#fff;background:linear-gradient(130deg,#126c95,#08acc4)}.phase-switch button.final.active{background:linear-gradient(130deg,#b34843,#9d293d)}
+.board{position:relative;max-width:910px;margin:15px auto;border:3px solid #d8a94f;border-radius:18px;overflow:hidden;aspect-ratio:1200/850;background:#d59257;box-shadow:0 12px 24px rgba(91,53,15,.16)}.board>img{display:block;width:100%;height:100%;object-fit:fill}.pins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:1px solid #f1c65e;border-radius:9px;background:rgba(5,39,61,.92);color:#fff;padding:4px 6px;min-width:52px;max-width:112px;font-size:clamp(7px,1.25vw,11px);font-weight:850;line-height:1.16;box-shadow:0 3px 12px rgba(0,0,0,.27)}.pin.active{background:#087fa6;border:2px solid #fff3b5}.pin small{display:block;color:#83e5ff;font-size:.9em;margin-top:2px}
+.assignment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.building{border:1px solid #e4c994;background:#fffcf5;border-radius:14px;padding:12px;scroll-margin-top:100px}.building.target{border:2px solid #0b9fbc;box-shadow:0 4px 15px rgba(11,159,188,.13)}.building.missing{border-color:#d08d6e;background:#fff7ed}.building-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.building h3{margin:0;color:#245068;font-size:15px}.people{display:grid;gap:5px;margin:10px 0}.person{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:8px;background:#eef8fa;font-size:12px;font-weight:760;overflow-wrap:anywhere}.person .power{font-size:10px;color:#627c85;margin-left:auto;flex:0 0 auto}.person.sub{background:#eaf3ff;color:#145ca1}.person.mission{background:#e5f8e8;color:#186d42}.person button{border:0;background:transparent;color:#9e3d48;font-weight:1000;font-size:17px;padding:0 3px}.assign-control{display:grid;grid-template-columns:1fr auto;gap:6px}.assign-control select{min-width:0;width:100%;height:42px;background:white;border:1px solid #dfc990;border-radius:9px;padding:6px;color:#18415b}.info-panel{border:1px solid #b7d0be;background:#eef9f0;border-radius:12px;padding:12px;font-size:13px;margin:12px 0}.review-list{display:grid;gap:8px}.review-error{border-left:4px solid #be3b49;padding:9px 11px;border-radius:8px;background:#fff0ee;color:#883041;font-size:13px;font-weight:750}.review-warn{border-left:4px solid #c79a30;padding:9px 11px;border-radius:8px;background:#fffae7;color:#7b602d;font-size:13px}.review-good{border-left:4px solid #3b9e6c;padding:9px 11px;border-radius:8px;background:#f0fff5;color:#276847;font-size:13px}
+.output{min-height:145px;font:12px/1.55 ui-monospace,Consolas,monospace!important;white-space:pre-wrap}.poster-preview{display:block;max-width:min(100%,450px);max-height:500px;margin:12px auto;border:2px solid #cfaa59;border-radius:12px;background:#f2d8a9}.foot{color:#826d4d;font-size:11px;text-align:center;padding:10px}
+/* Compact Friday-only week selector with native mobile scroll. */
+.friday-picker{display:grid;grid-template-columns:43px minmax(0,1fr) 43px;gap:7px;align-items:center}
+.friday-picker select{min-width:0;width:100%;font-weight:800;color:#15465f}
+.friday-step{display:grid;place-items:center;min-width:43px;min-height:45px;border-radius:10px;border:1px solid #d7bd7b;background:#fff4d6;color:#165879;font-size:24px;font-weight:850;touch-action:manipulation}
+.friday-step:focus-visible{outline:3px solid #12a2c1}
+@media(max-width:750px){.brand{width:65px;height:64px}.head{padding:11px;gap:8px;min-height:103px}.heading h1{font-size:23px}.heading p{display:none}main{padding:12px 9px 55px}.section{padding:14px}.section h2{font-size:21px}.steps button{font-size:10px;padding:11px 4px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.assignment-grid{grid-template-columns:1fr}.pin{padding:3px;min-width:40px;max-width:76px;font-size:8px}.roster-card{grid-template-columns:1fr 85px 33px}.roster-card .person-name{grid-column:1/-1}.roster-card .role-field{grid-column:1/3}.roster-card .remove{grid-column:3;grid-row:2}.phase-switch button{font-size:10px}}
+@media(max-width:420px){.form-grid{grid-template-columns:1fr}.brand{display:none}.steps button{font-size:9px}.pin{font-size:7px;max-width:64px}}
+
+/* OCR en dos pasos: aceptar cotejados y corregir solo las excepciones. */
+.ocr-workflow{display:grid;gap:15px}
+.ocr-workflow[hidden],.ocr-review-box[hidden],.ocr-auto-panel[hidden]{display:none!important}
+.ocr-workflow h3{margin:0 0 9px;color:#194967;font-size:18px}
+.ocr-summary{padding:13px;border:1px solid #bbd6c1;border-radius:13px;background:#f0fbf3;color:#26573e;font-weight:800;line-height:1.55;font-size:13px}
+.ocr-summary .ocr-counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.ocr-summary .ocr-counts span{padding:5px 9px;border-radius:999px;background:#fff;border:1px solid #bed5bc;color:#164e65}
+.ocr-auto-panel,.ocr-review-box,.ocr-missing{padding:13px;border:1px solid #d6bd85;border-radius:14px;background:#fffbf2}
+.ocr-review-box{background:#fff6e5;border-color:#deb57c}
+.ocr-ready-list{font-size:12px;color:#285972;line-height:1.6;margin:7px 0 13px;overflow-wrap:anywhere}
+.ocr-ready-list details{border:1px solid #dcdfd0;padding:10px;border-radius:10px;background:white}
+.ocr-ready-list summary,.ocr-missing summary{cursor:pointer;font-weight:850;color:#185e77}
+.ocr-ready-list .ocr-ready-person{display:inline-block;margin:4px 5px 0 0;padding:5px 8px;background:#eaf8ee;border-radius:8px;border:1px solid #c4dfcc}
+.ocr-accept-all{width:100%;min-height:49px;font-size:14px!important}
+.ocr-accept-all:disabled{opacity:.5;cursor:not-allowed}
+.ocr-review-box .ocr-proposals{margin:10px 0}
+.ocr-proposal .proposal-add{width:100%;min-height:45px}
+.ocr-missing summary{line-height:1.5}
+.ocr-missing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ocr-missing-grid select,.ocr-missing-grid input{width:100%;min-width:0;min-height:42px;border:1px solid #d8ba76;border-radius:9px;background:white;padding:8px;color:#163f5a}
+.ocr-missing-grid button{grid-column:1/-1;min-height:45px}
+@media(max-width:680px){.ocr-missing-grid{grid-template-columns:1fr}.ocr-missing-grid button{grid-column:1}}
+.ocr-needed{margin-top:12px;padding:12px;border:2px solid #dda24f;background:#fff1d1;border-radius:12px;font-size:14px;line-height:1.55;color:#724813}.ocr-needed strong{display:block;font-size:16px;margin-bottom:4px}.ocr-complete{margin-top:12px;padding:10px;background:#e0f8e9;border-radius:10px;color:#21704d;font-weight:800}.ocr-missing[hidden]{display:none!important}
+.recovery-panel{border:2px solid #c5a756;border-radius:15px;background:linear-gradient(130deg,#fff9e4,#effbf9);padding:13px;margin:9px 0 14px;box-shadow:0 5px 15px rgba(30,65,62,.09)}.recovery-panel summary{cursor:pointer;font-weight:950;color:#17526a;font-size:14px;line-height:1.4}.recovery-panel .muted{margin:10px 0}.saved-draft-list{display:grid;gap:9px}.saved-draft-card{border:1px solid #d8bf83;border-radius:12px;background:#fffefa;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.saved-draft-card strong{display:block;color:#174964}.saved-draft-card small{display:block;color:#577181;line-height:1.5;margin-top:3px}.saved-draft-card button{flex:0 0 auto}
+.team-a-audit{padding:14px;margin:13px 0;border:2px solid #d7af60;border-radius:13px;background:linear-gradient(135deg,#fff8e4,#ebf8f9)}.team-a-audit>strong{color:#1c5874}.team-a-audit>.muted{line-height:1.5;margin:8px 0 12px}.team-a-audit #teamAAuditResult{margin-top:14px}.audit-group{padding:12px;margin:11px 0;background:#fffdf8;border:1px solid #dbc18c;border-radius:11px}.audit-group h3{font-size:15px;margin:0 0 8px;color:#175672}.audit-person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;padding:10px 0;border-top:1px solid #e9d6ad}.audit-person strong{display:block;font-size:14px;color:#25465b;overflow-wrap:anywhere}.audit-person small{display:block;margin-top:4px;max-width:320px;color:#637c8a;line-height:1.45}.audit-warning{font-weight:850;color:#a25524}
+.builder-language-picker{position:fixed;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000}
+.builder-language-toggle{min-width:49px;height:49px;border-radius:28px;border:2px solid #f2cb65;background:#0a557b;color:#fff;box-shadow:0 6px 20px #0b354177;display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 9px;font-size:23px;font-weight:900}
+.builder-language-chevron{font-size:12px;color:#ffe4a1}
+.builder-language-menu{position:fixed;left:10px;top:10px;width:205px;max-height:400px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border:2px solid #dab45c;border-radius:14px;background:#104766;padding:6px;box-shadow:0 10px 28px #0a263b99;display:grid;gap:3px}
+.builder-language-menu[hidden]{display:none!important}
+.builder-locale-option{display:block;width:100%;padding:9px 11px;border:0;border-radius:8px;background:transparent;color:#fff8e6;text-align:left;font-size:13px;font-weight:800;white-space:nowrap}
+.builder-locale-option:hover,.builder-locale-option:focus-visible{background:#197b9c;outline:2px solid #f0c976}
+.thp-supabase-panel{display:grid;gap:8px;margin:12px 0}.thp-supabase-panel .btn{justify-self:start}
+.sub-building-note{color:#176da4;background:#eaf4ff;padding:7px 9px;border:1px solid #b5d6ef;border-radius:8px;font-size:12px;font-weight:850;overflow-wrap:anywhere}.phase2-sub-panel{grid-column:1/-1}.phase2-sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}.phase2-sub-row{background:#f0f8ff;border:1px solid #b6d6f1;border-radius:11px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.phase2-sub-row strong{display:block;color:#1a4d70;font-size:13px;overflow-wrap:anywhere}.phase2-sub-row small{color:#55748b;font-size:11px}.phase2-sub-row select{width:min(100%,245px);min-width:0;min-height:40px;background:white;border:1px solid #86bbdf;border-radius:9px;padding:8px;color:#194766;font-size:12px;font-weight:800}@media(max-width:720px){.phase2-sub-grid{grid-template-columns:1fr}.phase2-sub-row{flex-wrap:wrap}.phase2-sub-row select{width:100%}}
+
+/* Clean participant editor — mobile first */
+.app-toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;width:min(92vw,550px);max-height:36vh;overflow:auto;margin:0;box-shadow:0 12px 30px #0a314333;font-size:13px;font-weight:700}
+.simple-upload{background:rgba(255,255,255,.8);border:1px solid #d7d4c8;padding:14px;box-shadow:none}
+.simple-upload .label{display:block;margin:0 0 7px}
+.simple-upload input[type="file"]{width:100%;font-size:13px;color:#4f6573}
+.simple-upload .actions{margin-top:9px}.simple-upload .btn{width:100%}
+.simple-upload #ocrStatus:not([hidden]){margin-top:9px}
+.manual-entry{margin:15px 0 18px;padding:15px;border:1px solid #dfd5bf;border-radius:14px;background:#fffefa}
+.manual-entry h3,.roster-title{font-size:15px;color:#173f5a;margin:0 0 12px;font-weight:850}
+.manual-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,.7fr) auto;gap:8px;align-items:center}
+.manual-controls select{min-width:0;width:100%;height:44px;background:#fff;border:1px solid #d8c38f;color:#173f5a;border-radius:10px;padding:7px}
+.manual-entry #manualPlayerStatus:empty{display:none}
+.manual-entry #manualPlayerStatus{font-size:12px;margin:8px 0 0}
+.ocr-workflow{padding:13px;border:1px solid #ddcba2;border-radius:14px;background:#fffdf7;box-shadow:none;margin:13px 0}
+.ocr-workflow h3{font-size:15px;margin:0 0 9px}
+.ocr-summary{background:transparent;border:0;padding:2px 0;font-size:12px;font-weight:650}
+.ocr-auto-panel,.ocr-review-box{padding:12px;border-width:1px;box-shadow:none}
+.ocr-needed,.ocr-complete{padding:8px;font-size:12px;font-weight:500;border-width:1px}
+.ocr-needed strong{font-size:12px}
+.roster-stat{margin:14px 0 8px}
+.roster-title{margin:16px 0 10px}
+.mini-status{font-size:12px;color:#657a89;margin:4px 0 8px}
+.mini-status:empty{display:none}
+.compact-details{margin:12px 0;border:1px solid #e0d2b1;background:#fffefa;border-radius:11px;padding:10px 12px}
+.compact-details summary{cursor:pointer;color:#1c566c;font-weight:800;font-size:13px}
+.compact-details .bulk-roster-import{margin:12px 0 0;border:0;background:transparent;padding:0}
+.compact-details .bulk-roster-import h3,.compact-details .bulk-roster-import .muted{font-size:12px}
+.ocr-result-dialog{width:min(92vw,440px);max-height:80vh;overflow:auto;border:1px solid #d7c18a;border-radius:19px;padding:22px;background:#fffdf7;color:#173e58;box-shadow:0 20px 60px #0b344755}
+.ocr-result-dialog::backdrop{background:rgba(7,29,44,.55)}
+.ocr-result-dialog h2{font:800 20px/1.25 system-ui;margin:0 0 12px}
+
+.ocr-result-dialog{width:min(96vw,690px);max-height:90vh;padding:16px;overscroll-behavior:contain}
+.ocr-result-dialog h2{margin-bottom:6px}
+.ocr-result-dialog .ocr-total{margin:0 0 10px;font-size:13px}
+.ocr-result-dialog .ocr-total strong{font-size:25px}
+.ocr-result-list{display:grid;gap:8px;margin-top:13px;max-height:min(58vh,590px);overflow-y:auto;padding:2px;overscroll-behavior:contain}
+.ocr-review-entry{border:1px solid #d9d4c6;background:#fff;border-radius:11px;padding:10px}
+.ocr-review-entry.ocr-entry-doubt{border-color:#d8be85;background:#fffdf7}
+.ocr-review-entry.ocr-entry-existing{background:#f4f7f5}
+.ocr-review-top{display:flex;align-items:center;gap:9px;min-width:0}
+.ocr-review-top input{width:18px;height:18px;flex:none;accent-color:#1884a6}
+.ocr-review-title{font-size:13px;font-weight:800;overflow-wrap:anywhere;min-width:0;flex:1}
+.ocr-review-status{font-size:11px;font-weight:750;color:#567484;white-space:nowrap}
+.ocr-review-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,.55fr);gap:7px;margin-top:8px}
+.ocr-review-fields select{width:100%;min-width:0;min-height:39px;border-radius:9px;border:1px solid #d5c49c;background:#fff;color:#173f5a;font-size:12px;padding:6px}
+.ocr-row-error{font-size:12px;color:#a2342c;margin:7px 0 0}
+.ocr-row-error:empty{display:none}
+.ocr-result-feedback{font-size:12px;color:#28647a;padding:7px 0;margin:7px 0 0}
+.ocr-result-actions{position:sticky;bottom:-16px;background:#fffdf7;padding:12px 0 2px;z-index:2}
+.ocr-result-actions button{min-height:44px}
+@media(max-width:520px){.ocr-result-dialog{padding:13px}.ocr-review-fields{grid-template-columns:1fr 114px}.ocr-result-actions{bottom:-13px}.ocr-review-status{font-size:10px}}
+
+.ocr-total{margin:3px 0 16px;font-size:15px}
+.ocr-total strong{font-size:35px;color:#0787a1}
+.ocr-dialog-counts{display:flex;gap:7px;flex-wrap:wrap}
+.ocr-dialog-counts span{padding:7px 9px;border-radius:9px;background:#eff5f4;color:#245971;font-size:12px;font-weight:750}
+.ocr-result-dialog .actions{display:flex;justify-content:flex-end;margin-top:20px}
+.ocr-result-dialog .actions .btn{flex:1 1 auto}
+@media(max-width:700px){.manual-controls{grid-template-columns:1fr 1fr}.manual-controls #manualPlayer{grid-column:1/-1}.manual-controls .btn{grid-column:1/-1}.ocr-result-dialog{padding:18px}}
+
+
+.thp-review-dialog{width:min(96vw,700px)}
+.thp-review-intro{font-size:13px;margin:8px 0 13px}
+.thp-review-list{max-height:min(61vh,660px);overflow-y:auto;display:grid;gap:7px;overscroll-behavior:contain}
+.thp-review-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;padding:11px;border:1px solid #ded6be;border-radius:11px;background:#fff}
+.thp-review-item>input{width:18px;height:18px;accent-color:#18866d;margin:3px 0 0}
+.thp-review-item:has(input:disabled){background:#f6f7f5}
+.thp-review-name{font-size:14px;font-weight:800;color:#16465f;overflow-wrap:anywhere}
+.thp-review-values{display:flex;flex-wrap:wrap;gap:6px 13px;margin-top:5px;font-size:12px;color:#435b67}
+.thp-review-status{font-size:12px;margin-top:6px;font-weight:700;color:#276e59}
+.thp-review-item[data-status="too-high"] .thp-review-status{color:#a16b25}
+.thp-review-item[data-status="lower"] .thp-review-status{color:#577b86}
+.thp-review-item[data-status="error"] .thp-review-status{color:#a43535}
+
+
+.roster-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}
+.roster-heading .roster-title{margin:0}
+.roster-heading .roster-clear{padding:8px 15px;min-height:38px;font-size:13px;font-weight:800;color:#a2383b;border:1px solid #c98e8d;background:#fff9f7;border-radius:10px;box-shadow:none;flex:none}
+.roster-heading .roster-clear:not(:disabled):hover{background:#fff0eb}
+.roster-heading .roster-clear:disabled{opacity:.42;cursor:not-allowed}
+
+
+/* Confirmed players are already approved in the OCR dialog; display only a compact roster. */
+.roster-list{gap:7px}
+.roster-card.roster-card-compact{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:10px 12px;min-height:61px;border:1px solid #e3d8be;border-radius:11px;
+ background:#fff;box-shadow:none;
+}
+.roster-card.roster-card-compact .person-name{
+ grid-column:auto;min-width:0;flex:1;
+}
+.roster-card.roster-card-compact strong{
+ margin:0 0 3px;font-size:14px;font-weight:850;line-height:1.3;
+}
+.roster-card.roster-card-compact small{
+ font-size:12px;line-height:1.3;color:#627d8b;
+}
+.roster-card.roster-card-compact .remove{
+ grid-column:auto;grid-row:auto;flex:0 0 34px;width:34px;height:34px;
+ border:0;border-radius:9px;background:#fff0f1;color:#a54047;
+ font-size:20px;font-weight:750;cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+<header><div class="head"><a class="back" href="index.html" aria-label="Volver al inicio">‹</a><img class="brand" src="assets/logo.svg" alt="SKWS"><div class="heading"><small>SKWS · DESERT STORM</small><h1>DS STRATEGY BUILDER</h1><p>Convocatoria · Mapas tácticos · Publicación</p></div></div></header>
+<main>
+<div id="gate" class="notice info">Comprobando tu acceso al centro de administración…</div>
+<div id="app" hidden>
+<div id="message" class="notice app-toast" role="status" aria-live="polite" hidden></div>
+<nav class="steps" aria-label="Pasos del editor">
+<button type="button" class="active" data-tab="setup">01 · JORNADA</button><button type="button" data-tab="roster">02 · EQUIPO</button><button type="button" data-tab="plan">03 · MAPA</button><button type="button" data-tab="publish">04 · PUBLICAR</button>
+</nav>
+<section id="tab-setup" class="section">
+<div class="eyebrow">01 · CONFIGURACIÓN</div><h2>Preparar jornada</h2><p class="muted">Selecciona el viernes y el equipo. Puedes guardar la estrategia desde el mapa.</p>
+<div class="form-grid">
+<div class="field"><label for="battleDate">Fecha de Desert Storm · viernes</label><div class="friday-picker"><button class="friday-step" id="previousFriday" type="button" aria-label="Viernes anterior">‹</button><select id="battleDate" aria-label="Seleccionar fecha: solo viernes"></select><button class="friday-step" id="nextFriday" type="button" aria-label="Viernes siguiente">›</button></div></div>
+<div class="field"><label for="team">Fuerza especial</label><select id="team"><option value="B" selected>Team B · 09:00</option><option value="A">Team A · 18:00</option></select></div>
+
+<div class="field"><label for="templateName">Nombre de la estrategia</label><input id="templateName" value="Operación Faraón" maxlength="64"></div>
+<div class="field"><label for="keyword">Palabra clave · Último Asalto</label><input id="keyword" value="ANUBIS" maxlength="36" autocomplete="off"></div>
+<div class="field"><label for="leader">Responsable de la orden</label><select id="leader"><option value="">Elegir responsable</option></select></div>
+<div class="field"><label for="alternate">Responsable alternativo</label><select id="alternate"><option value="">Sin alternativo</option></select></div>
+<div class="field"><label for="language">Idioma del correo y anuncio</label><select id="language"><option value="en">English</option><option value="es">Español</option><option value="tr">Türkçe</option></select></div>
+</div>
+</section>
+<section id="tab-roster" class="section" hidden>
+<div class="eyebrow">02 · CONVOCATORIA CERRADA</div><h2>Participantes y suplentes</h2>
+
+<div class="upload simple-upload" aria-label="Importar capturas de participantes">
+  <label for="participantShots" class="label">Capturas DS</label>
+  <input type="file" id="participantShots" accept="image/*" multiple aria-label="Seleccionar capturas DS">
+  <div class="row actions"><button class="btn" id="readShots" type="button">Leer capturas</button></div>
+  <div class="muted" id="filesInfo" aria-live="polite" hidden></div>
+  <div class="muted" id="ocrStatus" role="status" aria-live="polite" hidden></div>
+</div>
+<section class="manual-entry" aria-labelledby="manualEntryTitle">
+  <h3 id="manualEntryTitle">Añadir manualmente</h3>
+  <div class="manual-controls">
+    <select class="member-entry" id="manualPlayer" aria-label="Miembro para añadir"><option value="">Elegir miembro de SKWS</option></select>
+    <select id="manualRole" aria-label="Tipo de inscripción"><option value="auto">Plaza disponible</option><option value="starter">Titular</option><option value="sub">Suplente</option></select>
+    <button type="button" class="btn outline" id="addPlayer">Añadir jugador</button>
+  </div>
+  <p id="manualPlayerStatus" role="status" aria-live="polite"></p>
+</section>
+<div class="roster-stat"><span class="counter" id="starterCount">Titulares 0/20</span><span class="counter" id="subCount">Suplentes 0/10</span></div><details class="compact-details"><summary>Actualizar THP</summary><div class="thp-supabase-panel"><div id="thpSyncStatus" class="mini-status" role="status" aria-live="polite"></div><button type="button" class="btn outline" id="refreshTHP">Comparar THP con Supabase</button></div></details>
+
+
+<div class="roster-heading"><h3 class="roster-title">Jugadores del equipo</h3><button type="button" class="btn outline roster-clear" id="clearTeamRoster" disabled aria-label="Borrar todos los jugadores de este equipo">Borrar</button></div><div id="rosterList" class="roster-list"></div><details class="compact-details bulk-tool"><summary>Importar lista por texto</summary><section class="bulk-roster-import" aria-labelledby="bulkRosterTitle">
+ <h3 id="bulkRosterTitle">📝 Importar participantes por texto</h3>
+ <p class="muted">Escribe un jugador por línea, con su tipo de inscripción. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - Titular</code><code>21. Jugador21 - Suplente</code></div>
+ <label class="label" for="bulkRosterText">Lista de participantes</label>
+ <textarea id="bulkRosterText" rows="8" spellcheck="false" autocomplete="off" placeholder="1. Jugador1 - Titular&#10;2. Jugador2 - Titular&#10;21. Jugador21 - Suplente"></textarea>
+ <label class="bulk-replace-option"><input type="checkbox" id="bulkReplace"> <span>Reemplazar la convocatoria actual (en vez de añadir). Conserva las posiciones del mapa de quienes mantienen su tipo.</span></label>
+ <div class="row actions"><button class="btn outline" type="button" id="bulkCheck">🔎 Comprobar texto</button><button class="btn good" type="button" id="bulkApply" disabled>✓ Confirmar importación</button></div>
+ <div id="bulkStatus" class="muted" role="status" aria-live="polite"></div>
+ <div id="bulkPreviewPanel" class="bulk-preview-panel" hidden></div>
+ <p class="muted">Solo importa nombres confirmados como miembros de SKWS. No se publica automáticamente: pulsa «Guardar borrador» cuando termines.</p>
+</section>
+</details>
+<div class="row actions"><button type="button" class="btn gold" id="toPlan">Continuar al mapa →</button></div>
+</section>
+<section id="tab-plan" class="section" hidden>
+<div class="eyebrow">03 · DISTRIBUCIÓN TÁCTICA</div><h2>Mapa interactivo</h2><p class="muted">Los edificios mantienen su posición. Toca uno para asignar jugadores. Cada fase tiene su propia distribución.</p>
+<div class="phase-switch" role="group" aria-label="Fase de la estrategia"><button type="button" class="active" data-phase="phase1">FASE 1 · 0–10</button><button type="button" data-phase="phase2">FASE 2 · 10+</button><button type="button" class="final" data-phase="final">ÚLTIMO ASALTO</button></div>
+<div class="row actions"><button type="button" class="btn gold" id="autoAssign">⚖ Repartir según poder</button><button type="button" class="btn outline" id="fillUnassigned">＋ Rellenar plazas vacías</button><button type="button" class="btn outline" id="clearPhase">Vaciar esta fase</button><span class="counter" id="phaseCount">0/20 asignados</span></div>
+<div class="board" id="board"><img src="assets/ds-battlefield-real.webp" alt="Mapa real de Desert Storm con edificios en sus posiciones fijas"><div class="pins" id="pins"></div></div>
+<div id="phaseHelp" class="info-panel"></div>
+<div id="buildingList" class="assignment-grid"></div>
+<div id="specialSection" class="section" style="margin-top:14px;box-shadow:none;background:#f5fffa"><h2>Misiones y suplentes</h2><p class="muted">Las misiones secundarias no duplican una plaza de titular. Asigna manualmente cada suplente a cualquier edificio abierto en Fase 1 y Fase 2. Los destinos pueden ser diferentes; solo podrán entrar cuando haya una plaza libre.</p><div id="specialList" class="assignment-grid"></div></div>
+<div id="lastAssault" hidden class="info-panel"><strong>ÚLTIMO ASALTO · ACTIVACIÓN MANUAL</strong><p>Solo el responsable (o el alternativo) escribe la palabra clave en el chat del equipo. Al verla: abandonar hospitales, concentrarse en Nuclear Silo y tomar Info Center. No se activa automáticamente.</p></div>
+<div class="row actions"><button type="button" class="btn" id="saveDraftPlan">💾 Guardar borrador</button><button type="button" class="btn gold" id="toPublish">Revisar y publicar →</button></div>
+</section>
+<section id="tab-publish" class="section" hidden>
+<div class="eyebrow">04 · COMUNICACIÓN Y PUBLICACIÓN</div><h2>Una estrategia, cuatro salidas</h2><p class="muted">El correo, el anuncio, los carteles y la pestaña DS se generan a partir del mismo borrador.</p>
+<div id="validation" class="review-list" style="margin:15px 0"></div>
+<div class="row actions"><button type="button" class="btn" id="saveDraftBottom">💾 Guardar borrador</button><button type="button" class="btn good" id="publishPlan">🚀 Publicar en SKWS</button><a class="btn outline" href="desert-storm.html" target="_blank" rel="noopener">↗ Ver pestaña DS</a></div>
+<div class="section" style="margin-top:17px;box-shadow:none"><h2>📨 Correo del juego</h2><p class="muted">Texto completo sin imágenes, con las asignaciones de ambas fases y las reglas de suplentes.</p><textarea class="output" id="mailOutput" rows="15" spellcheck="false"></textarea><div class="row actions"><button type="button" class="btn outline" id="refreshMail">↻ Regenerar</button><button type="button" class="btn" id="copyMail">Copiar correo</button></div></div>
+<div class="section" style="box-shadow:none"><h2>📢 Anuncio del juego</h2><p class="muted">Máximo 500 caracteres. Puedes editarlo; el contador se actualiza en directo.</p><textarea class="output" id="announcement" rows="5" maxlength="800" spellcheck="false"></textarea><div class="row actions"><span class="counter" id="announceCount">0/500</span><button type="button" class="btn outline" id="refreshAnnouncement">↻ Regenerar</button><button type="button" class="btn" id="copyAnnouncement">Copiar anuncio</button></div></div>
+<div class="section" style="box-shadow:none"><h2>🗺 Carteles de estrategia</h2><p class="muted">Genera imágenes verticales con el mapa, titulares, misiones verdes y suplentes azules. No se suben automáticamente al juego.</p><div class="row"><button type="button" class="btn" id="poster1">Descargar Fase 1</button><button type="button" class="btn" id="poster2">Descargar Fase 2</button><button type="button" class="btn outline" id="posterCombined">Ambas fases</button></div><img class="poster-preview" id="posterPreview" hidden alt="Vista previa del cartel generado"></div>
+</section>
+<dialog id="ocrResultDialog" class="ocr-result-dialog" aria-labelledby="ocrResultTitle">
+  <h2 id="ocrResultTitle">Revisar participantes</h2>
+  <p class="ocr-total"><strong id="ocrResultTotal">0</strong> jugadores detectados</p>
+  <div class="ocr-dialog-counts"><span id="ocrResultNew">0 nuevos</span><span id="ocrResultExisting">0 ya inscritos</span><span id="ocrResultPending">0 por corregir</span></div>
+  <p id="ocrResultAdditional" class="muted" hidden></p>
+  <div id="ocrResultList" class="ocr-result-list" role="group" aria-label="Jugadores leídos y opciones de corrección"></div>
+  <p id="ocrResultFeedback" class="ocr-result-feedback" role="status" aria-live="polite" hidden></p>
+  <div class="row actions ocr-result-actions"><button type="button" class="btn outline" id="ocrResultClose">Cerrar</button><button type="button" class="btn good" id="ocrResultAccept">Añadir seleccionados</button></div>
+</dialog>
+<dialog id="thpReviewDialog" class="ocr-result-dialog thp-review-dialog" aria-labelledby="thpReviewTitle">
+  <h2 id="thpReviewTitle">Comparar THP</h2>
+  <p class="muted thp-review-intro">Compara el THP de las capturas con Supabase. El poder guardado nunca disminuye.</p>
+  <div id="thpReviewList" class="thp-review-list" role="group" aria-label="Comparación de THP por jugador"></div>
+  <p id="thpReviewFeedback" class="ocr-result-feedback" role="status" aria-live="polite" hidden></p>
+  <div class="row actions ocr-result-actions">
+    <button type="button" class="btn outline" id="thpReviewClose">Cerrar</button>
+    <button type="button" class="btn good" id="thpReviewApply">Actualizar subidas</button>
+  </div>
+</dialog>
+<div class="foot">SKWS · Desert Storm · DS Strategy Builder · Solo para administradores R4/R5</div>
+</div>
+</main>
+<div class="builder-language-picker" id="builderLanguagePicker"><button type="button" class="builder-language-toggle" id="builderLanguageToggle" aria-label="Idioma" aria-expanded="false"><span id="builderLanguageFlag" aria-hidden="true">🇪🇸</span><span class="builder-language-chevron" aria-hidden="true">▾</span></button><div class="builder-language-menu" id="builderLanguageMenu" hidden></div></div>
+<script src="js/ds-builder-i18n.js?v=20260925-all10-v1"></script>
+<script src="js/ds-builder-locales-west.js?v=20260925-all10-v1"></script>
+<script src="js/ds-builder-locales-center.js?v=20260925-all10-v1"></script>
+<script src="js/ds-builder-locales-east.js?v=20260925-all10-v1"></script>
+<script src="js/ds-builder-text-i18n.js?v=20261030-manual-both-phases-v3"></script>
+<script src="js/ds-builder-help-west.js?v=20260925-all10-v1"></script>
+<script src="js/ds-builder-help-center.js?v=20260925-all10-v1"></script>
+<script src="js/ds-builder-help-east.js?v=20260925-all10-v1"></script>
+<script type="module" src="js/ds-builder.js?v=20261102-compact-roster-detected-role-v16"></script>
+
+</body></html>
