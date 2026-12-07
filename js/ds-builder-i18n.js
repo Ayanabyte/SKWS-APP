@@ -21,7 +21,12 @@ function registerExtras(code,extras){if(!dictionaries[code])throw Error('Missing
 function tr(value){
  const text=String(value??""),key=text.trim();
  const next=lang==="es"?undefined:(dictionaries[lang]?.[key]||dictionaries.en?.[key]);
- return next===undefined?text:text.replace(key,next);
+ if(next!==undefined)return text.replace(key,next);
+ if(lang!=="es"){
+ const friday=key.match(/^Viernes( · .+)$/);if(friday)return (lang==="de"?"Freitag":"Friday")+friday[1];
+ const assigned=key.match(/^(\d+\/\d+) asignados$/);if(assigned)return assigned[1]+(lang==="de"?" zugewiesen":" assigned");
+ }
+ return text;
 }
 function skip(el){return !el||!!el.closest("script,style,noscript,textarea,code,pre,[contenteditable],#builderLanguageMenu,#builderLanguageToggle,[data-no-translate]");}
 function updateText(node){
