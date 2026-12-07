@@ -22,7 +22,8 @@ jobs:
               response = json.loads(raw)
           else:
               response = next(json.loads(l[5:].strip()) for l in raw.splitlines() if l.startswith('data:') and '"result"' in l)
-          roster = next(d['roster'] for c in response['result']['content'] if c.get('type')=='text' and c['text'].startswith('{') for d in [json.loads(c['text'])] if 'roster' in d)
+          alliance = next(d for c in response['result']['content'] if c.get('type')=='text' and c['text'].startswith('{') for d in [json.loads(c['text'])] if 'roster' in d)
+          roster = alliance['roster']
           folder = pathlib.Path('assets/avatars')
           folder.mkdir(parents=True,exist_ok=True)
           manifest = {}
@@ -49,7 +50,16 @@ jobs:
               time.sleep(.5)
           if not manifest: raise RuntimeError('No avatars downloaded')
           index.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-          print('Avatars:',len(manifest))
+          from datetime import datetime, timezone
+          public = {k:alliance[k] for k in ('name','tag','serverId','leaderName','curMember','maxMember','power','armyKill','heroPowerSum','armyPowerSum') if k in alliance}
+          public['updatedAt'] = datetime.now(timezone.utc).isoformat()
+          public['roster'] = []
+          for p in roster:
+              row = {k:p[k] for k in ('uid','name','rank','serverId','power','kills','hqLevel') if k in p}
+              row['metrics'] = {k:p.get('metrics',{})[k] for k in ('heroPower','armyPower') if k in p.get('metrics',{})}
+              public['roster'].append(row)
+          (folder/'alliance.json').write_text(json.dumps(public,ensure_ascii=False,indent=2)+'\n')
+          print('Avatars:',len(manifest), 'Members:',len(roster))
           PY
       - run: |
           git config user.name "github-actions[bot]"
