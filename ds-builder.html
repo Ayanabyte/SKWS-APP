@@ -174,7 +174,7 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 body.wizard-active main{max-width:none;width:100%;padding:12px;box-sizing:border-box}
 body.wizard-active #app{min-height:calc(100dvh - 100px)}
 body.wizard-active .steps{display:none!important}
-body.wizard-active #strategyWizard{position:static!important;width:auto!important;max-width:none!important;margin:0 0 16px}
+body.wizard-active #strategyWizard{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box;margin:0 0 16px}
 body.wizard-active.wizard-intro #strategyWizard{min-height:55dvh;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
 body.wizard-active.wizard-intro .wizard-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
 body.wizard-active.wizard-intro #wizardTitle{font-size:clamp(24px,5vw,44px)}
@@ -185,6 +185,14 @@ body.wizard-active #wizardFooter{display:flex;position:sticky;bottom:0;z-index:2
 body.wizard-active[data-wizard-step="2"] #tab-roster>.manual-entry,body.wizard-active[data-wizard-step="2"] #tab-roster>.roster-heading,body.wizard-active[data-wizard-step="2"] #rosterList,body.wizard-active[data-wizard-step="3"] .bulk-roster-import,body.wizard-active #toPlan,body.wizard-active #toPublish{display:none!important}
 body.wizard-active[data-wizard-step="5"] #board,body.wizard-active[data-wizard-step="5"] #buildingList,body.wizard-active[data-wizard-step="5"] #phaseHelp{display:none!important}
 body.wizard-active[data-wizard-step="4"] #specialSection,body.wizard-active[data-wizard-step="6"] #specialSection{display:none!important}
+body.wizard-active{overflow-x:hidden}
+body.wizard-active #app{width:100%;min-width:0;box-sizing:border-box}
+body.wizard-active #strategyWizard .wizard-content>div{min-width:0;width:100%;overflow-wrap:anywhere}
+body.wizard-active.wizard-intro #strategyWizard{min-height:45dvh}
+body.wizard-active #wizardFooter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);padding:8px;box-sizing:border-box;width:100%}
+body.wizard-active #wizardFooter .btn{width:100%;min-width:0;font-size:14px;min-height:42px}
+body.wizard-active #wizardFooter #wizardAuto:not([hidden]){grid-column:1/-1;grid-row:2}
+body.wizard-active .builder-language-picker{bottom:80px!important}
 </style></head>
 <body>
 <header><div class="head"><a class="back" href="index.html" aria-label="Volver al inicio">‹</a><img class="brand" src="assets/logo.svg" alt="SKWS"><div class="heading"><small>SKWS · DESERT STORM COMMAND</small><h1>DS BUILDER</h1><p>Convocatoria · Mapas tácticos · Publicación</p></div></div></header>
