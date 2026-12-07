@@ -201,12 +201,12 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 </div>
 </section>
 <section id="tab-roster" class="section" hidden>
-<div class="eyebrow">02 · CONVOCATORIA CERRADA</div><h2>Participantes y suplentes</h2>
+<div class="eyebrow">02 · CONVOCATORIA CERRADA</div><h2>Participantes · Starter / Sub</h2>
 <section class="bulk-roster-import" aria-labelledby="bulkRosterTitle">
  <h3 id="bulkRosterTitle">📝 Pegar lista de participantes</h3>
- <p class="muted">Escribe o pega un jugador por línea indicando si es titular o suplente. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - Titular</code><code>21. Jugador21 - Suplente</code></div>
+ <p class="muted">Escribe o pega un jugador por línea indicando Starter o Sub. Puedes incluir la numeración.</p><p class="muted">Ejemplos:</p><div class="bulk-examples"><code>1. Jugador1 - Starter</code><code>21. Jugador21 - Sub</code></div>
  <label class="label" for="bulkRosterText">Lista de participantes</label>
- <textarea id="bulkRosterText" rows="10" spellcheck="false" autocomplete="off" placeholder="1. Jugador1 - Titular&#10;2. Jugador2 - Titular&#10;21. Jugador21 - Suplente"></textarea>
+ <textarea id="bulkRosterText" rows="10" spellcheck="false" autocomplete="off" placeholder="1. Jugador1 - Starter&#10;2. Jugador2 - Starter&#10;21. Jugador21 - Sub"></textarea>
  <label class="bulk-replace-option"><input type="checkbox" id="bulkReplace"> <span>Reemplazar la convocatoria actual (en vez de añadir). Conserva las posiciones del mapa de quienes mantienen su tipo.</span></label>
  <div class="row actions"><button class="btn outline" type="button" id="bulkCheck">🔎 Comprobar texto</button><button class="btn good" type="button" id="bulkApply" disabled>✓ Confirmar participantes</button></div>
  <div id="bulkStatus" class="muted" role="status" aria-live="polite"></div>
@@ -217,12 +217,12 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
   <h3 id="manualEntryTitle">Añadir o corregir un jugador</h3>
   <div class="manual-controls">
     <select class="member-entry" id="manualPlayer" aria-label="Miembro para añadir"><option value="">Elegir miembro de SKWS</option></select>
-    <select id="manualRole" aria-label="Tipo de inscripción"><option value="auto">Plaza disponible</option><option value="starter">Titular</option><option value="sub">Suplente</option></select>
+    <select id="manualRole" aria-label="Starter or Sub"><option value="auto">Plaza disponible</option><option value="starter">Starter</option><option value="sub">Sub</option></select>
     <button type="button" class="btn outline" id="addPlayer">Añadir jugador</button>
   </div>
   <p id="manualPlayerStatus" role="status" aria-live="polite"></p>
 </section>
-<div class="roster-stat"><span class="counter" id="starterCount">Titulares 0/20</span><span class="counter" id="subCount">Suplentes 0/10</span></div><details class="compact-details"><summary>Actualizar THP</summary><div class="thp-supabase-panel"><div id="thpSyncStatus" class="mini-status" role="status" aria-live="polite"></div><button type="button" class="btn outline" id="refreshTHP">Comparar THP con Supabase</button></div></details>
+<div class="roster-stat"><span class="counter" id="starterCount">Starter 0/20</span><span class="counter" id="subCount">Sub 0/10</span></div><details class="compact-details"><summary>Actualizar THP</summary><div class="thp-supabase-panel"><div id="thpSyncStatus" class="mini-status" role="status" aria-live="polite"></div><button type="button" class="btn outline" id="refreshTHP">Comparar THP con Supabase</button></div></details>
 
 
 <div class="roster-heading"><h3 class="roster-title">Jugadores del equipo</h3><button type="button" class="btn outline roster-clear" id="clearTeamRoster" disabled aria-label="Borrar todos los jugadores de este equipo">Borrar</button></div><div id="rosterList" class="roster-list"></div>
@@ -236,7 +236,7 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <div class="board" id="board"><img src="assets/ds-battlefield-real.webp" alt="Mapa real de Desert Storm con edificios en sus posiciones fijas"><div class="pins" id="pins"></div></div>
 <div id="phaseHelp" class="info-panel"></div>
 <div id="buildingList" class="assignment-grid"></div>
-<div id="specialSection" class="section" style="margin-top:14px;box-shadow:none;background:#f5fffa"><h2>Misiones y suplentes</h2><p class="muted">Las misiones secundarias no duplican una plaza de titular. Asigna manualmente cada suplente a cualquier edificio abierto en Fase 1 y Fase 2. Los destinos pueden ser diferentes; solo podrán entrar cuando haya una plaza libre.</p><div id="specialList" class="assignment-grid"></div></div>
+<div id="specialSection" class="section" style="margin-top:14px;box-shadow:none;background:#f5fffa"><h2>Misiones y destinos Sub</h2><p class="muted">Las misiones secundarias no duplican una plaza Starter. Asigna manualmente cada Sub a cualquier edificio abierto en Fase 1 y Fase 2. Los destinos pueden ser diferentes; los Sub solo podrán entrar cuando haya una plaza libre.</p><div id="specialList" class="assignment-grid"></div></div>
 <div id="lastAssault" hidden class="info-panel"><strong>ÚLTIMO ASALTO · ACTIVACIÓN MANUAL</strong><p>Solo el responsable (o el alternativo) escribe la palabra clave en el chat del equipo. Al verla: abandonar hospitales, concentrarse en Nuclear Silo y tomar Info Center. No se activa automáticamente.</p></div>
 <div class="row actions"><button type="button" class="btn" id="saveDraftPlan">💾 Guardar borrador</button><button type="button" class="btn gold" id="toPublish">Revisar y publicar →</button></div>
 </section>
@@ -244,9 +244,9 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <div class="eyebrow">04 · COMUNICACIÓN Y PUBLICACIÓN</div><h2>Una estrategia, cuatro salidas</h2><p class="muted">El correo, el anuncio, los carteles y la pestaña DS se generan a partir del mismo borrador.</p>
 <div id="validation" class="review-list" style="margin:15px 0"></div>
 <div class="row actions"><button type="button" class="btn" id="saveDraftBottom">💾 Guardar borrador</button><button type="button" class="btn good" id="publishPlan">🚀 Publicar en SKWS</button><a class="btn outline" href="desert-storm.html" target="_blank" rel="noopener">↗ Ver pestaña DS</a></div>
-<div class="section" style="margin-top:17px;box-shadow:none"><h2>📨 Correo del juego</h2><p class="muted">Texto completo sin imágenes, con las asignaciones de ambas fases y las reglas de suplentes.</p><textarea class="output" id="mailOutput" rows="15" spellcheck="false"></textarea><div class="row actions"><button type="button" class="btn outline" id="refreshMail">↻ Regenerar</button><button type="button" class="btn" id="copyMail">Copiar correo</button></div></div>
+<div class="section" style="margin-top:17px;box-shadow:none"><h2>📨 Correo del juego</h2><p class="muted">Texto completo sin imágenes, con las asignaciones de ambas fases y las reglas de los Sub.</p><textarea class="output" id="mailOutput" rows="15" spellcheck="false"></textarea><div class="row actions"><button type="button" class="btn outline" id="refreshMail">↻ Regenerar</button><button type="button" class="btn" id="copyMail">Copiar correo</button></div></div>
 <div class="section" style="box-shadow:none"><h2>📢 Anuncio del juego</h2><p class="muted">Máximo 500 caracteres. Puedes editarlo; el contador se actualiza en directo.</p><textarea class="output" id="announcement" rows="5" maxlength="800" spellcheck="false"></textarea><div class="row actions"><span class="counter" id="announceCount">0/500</span><button type="button" class="btn outline" id="refreshAnnouncement">↻ Regenerar</button><button type="button" class="btn" id="copyAnnouncement">Copiar anuncio</button></div></div>
-<div class="section" style="box-shadow:none"><h2>🗺 Carteles de estrategia</h2><p class="muted">Genera imágenes verticales con el mapa, titulares, misiones verdes y suplentes azules. No se suben automáticamente al juego.</p><div class="row"><button type="button" class="btn" id="poster1">Descargar Fase 1</button><button type="button" class="btn" id="poster2">Descargar Fase 2</button><button type="button" class="btn outline" id="posterCombined">Ambas fases</button></div><img class="poster-preview" id="posterPreview" hidden alt="Vista previa del cartel generado"></div>
+<div class="section" style="box-shadow:none"><h2>🗺 Carteles de estrategia</h2><p class="muted">Genera imágenes verticales con el mapa, Starter, misiones verdes y Sub azules. No se suben automáticamente al juego.</p><div class="row"><button type="button" class="btn" id="poster1">Descargar Fase 1</button><button type="button" class="btn" id="poster2">Descargar Fase 2</button><button type="button" class="btn outline" id="posterCombined">Ambas fases</button></div><img class="poster-preview" id="posterPreview" hidden alt="Vista previa del cartel generado"></div>
 </section>
 <dialog id="ocrResultDialog" class="ocr-result-dialog" aria-labelledby="ocrResultTitle">
   <h2 id="ocrResultTitle">Revisar participantes</h2>
@@ -279,7 +279,7 @@ main{max-width:1190px;margin:auto;padding:16px 15px 65px}.notice{border:1px soli
 <script src="js/ds-builder-help-west.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-center.js?v=20260925-all10-v1"></script>
 <script src="js/ds-builder-help-east.js?v=20260925-all10-v1"></script>
-<script type="module" src="js/ds-builder.js?v=20261102-compact-roster-detected-role-v16"></script>
-<script src="js/ds-builder-wizard.js?v=20261207-2"></script>
+<script type="module" src="js/ds-builder.js?v=20261207-starter-sub-v17"></script>
+<script src="js/ds-builder-wizard.js?v=20261207-3"></script>
 
 </body></html>
