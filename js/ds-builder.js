@@ -1402,7 +1402,7 @@ function events(){
  $("templateName").addEventListener("input",syncOperationPreset);
  $("keywordPreset").addEventListener("change",()=>{const value=$("keywordPreset").value;if(!value){$("keyword").focus();return;}$("keyword").value=value;if(state){state.keyword=value;mutate();}});
  $("keyword").addEventListener("input",syncKeywordPreset);
- $("saveDraftPlan").onclick=()=>saveDraft();$("saveDraftBottom").onclick=()=>saveDraft();$("publishPlan").onclick=()=>saveDraft(true);
+ $("saveDraftPlan").onclick=()=>saveDraft();$("saveDraftBottom").onclick=()=>saveDraft();$("publishPlan").onclick=async()=>{ $("finishPlan").disabled=true; const ok=await saveDraft(true); $("finishPlan").disabled=!ok; };
  $("participantShots").onchange=()=>{$("filesInfo").textContent=$("participantShots").files.length+" capturas seleccionadas.";$("filesInfo").hidden=!$("participantShots").files.length;};$("readShots").onclick=readShots;
  $("ocrResultClose").onclick=closeOCRResult;
  $("ocrResultList").addEventListener("change",handleOCRApprovalChange);
