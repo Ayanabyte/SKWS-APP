@@ -1,0 +1,61 @@
+name: Sync SKWS avatars
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-avatars.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json, urllib.request, pathlib, time
+          base = 'https://mcp.lastintel.io'
+          payload = {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_alliance","arguments":{"allianceId":"uvV95d46d7j6G1eCBsTbPw"}}}
+          req = urllib.request.Request(base,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream","MCP-Protocol-Version":"2025-06-18"})
+          raw = urllib.request.urlopen(req,timeout=60).read().decode()
+          if raw.lstrip().startswith('{'):
+              response = json.loads(raw)
+          else:
+              response = next(json.loads(l[5:].strip()) for l in raw.splitlines() if l.startswith('data:') and '"result"' in l)
+          roster = next(d['roster'] for c in response['result']['content'] if c.get('type')=='text' and c['text'].startswith('{') for d in [json.loads(c['text'])] if 'roster' in d)
+          folder = pathlib.Path('assets/avatars')
+          folder.mkdir(parents=True,exist_ok=True)
+          manifest = {}
+          index = folder/'avatars.json'
+          if index.exists():
+              manifest = json.loads(index.read_text())
+          for p in roster:
+              url = p.get('avatarUrl','')
+              if not url.startswith('/api/v1/avatar/'):
+                  continue
+              try:
+                  data = urllib.request.urlopen(base+url,timeout=30).read(5000001)
+                  if len(data)>5000000: raise ValueError('image too large')
+                  if data.startswith(b'\xff\xd8\xff'): ext='jpg'
+                  elif data.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+                  elif data[:4]==b'RIFF' and data[8:12]==b'WEBP': ext='webp'
+                  else: raise ValueError('invalid image')
+                  filename=p['uid']+'.'+ext
+                  (folder/filename).write_bytes(data)
+                  manifest[p['name']] = 'assets/avatars/'+filename
+                  print(p['name'], 'OK')
+              except Exception as e:
+                  print(p['name'], str(e))
+              time.sleep(.5)
+          if not manifest: raise RuntimeError('No avatars downloaded')
+          index.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          print('Avatars:',len(manifest))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/avatars
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync SKWS player avatars"
+            git push
+          fi
