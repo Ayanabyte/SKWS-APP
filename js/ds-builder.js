@@ -169,7 +169,7 @@ function updateSetup(){
 function updateLeaders(){
  const starters=state.roster.filter(r=>r.role==="starter").map(r=>r.name);
  const leader=$("leader"),alternate=$("alternate");
- for(const el of [leader,alternate]){const current=el.value||state[el.id];el.innerHTML='<option value="">'+(el===leader?"Elegir titular responsable":"Sin alternativo")+'</option>'+starters.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join("");el.value=starters.includes(current)?current:"";}
+ for(const el of [leader,alternate]){const current=el.value||state[el.id];el.innerHTML='<option value="">'+(el===leader?"Elegir Starter responsable":"Sin alternativo")+'</option>'+starters.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join("");el.value=starters.includes(current)?current:"";}
 }
 async function verifyAccess(){
  requireConfigured();
@@ -232,7 +232,7 @@ async function loadDraft(show=true){
   localStorage.setItem("skws-ds-builder-current",JSON.stringify({battle_date:d,team:t}));
   // Removed the unused template panel from the setup screen.
   if(crossWarning)notice("Jornada recuperada, pero comprueba las inscripciones antes de publicar: "+crossWarning,"error");
-  else if(show){const c=counts();notice(src?"✓ Recuperado Team "+t+" del "+d+" · "+c.starter+" titulares, "+c.sub+" suplentes y sus mapas. Ya puedes modificarlos.":"Jornada nueva · Team "+t,"success");}
+  else if(show){const c=counts();notice(src?"✓ Recuperado Team "+t+" del "+d+" · "+c.starter+" Starter, "+c.sub+" Sub y sus mapas. Ya puedes modificarlos.":"Jornada nueva · Team "+t,"success");}
   return true;
  }catch(e){notice("No se pudo recuperar la jornada: "+(e.message||e),"error");return false;}
 }
@@ -245,10 +245,10 @@ function addRoster(name,role){
  name=canonical(name);if(!name)throw new Error("Selecciona un miembro actual de SKWS.");
  if(rosterOther.has(normal(name)))throw new Error(name+" ya está guardado en Team "+(state.team==="A"?"B":"A")+" para esta fecha. Abre «☁ Recuperar DS guardado» y selecciona el equipo correcto.");
  const existing=state.roster.find(r=>normal(r.name)===normal(name));
- if(existing){if(existing.role!==role)throw new Error(name+" ya figura como "+(existing.role==="starter"?"titular":"suplente")+". Revisa su B.");existing.power=memberTHP(name);return false;}
+ if(existing){if(existing.role!==role)throw new Error(name+" ya figura como "+(existing.role==="starter"?"Starter":"Sub")+". Revisa su B.");existing.power=memberTHP(name);return false;}
  const count=counts();
- if(role==="starter"&&count.starter>=20)throw new Error("Ya hay 20 titulares; no puedes añadir más.");
- if(role==="sub"&&count.sub>=10)throw new Error("Ya hay 10 suplentes; no puedes añadir más.");
+ if(role==="starter"&&count.starter>=20)throw new Error("Ya hay 20 Starter; no puedes añadir más.");
+ if(role==="sub"&&count.sub>=10)throw new Error("Ya hay 10 Sub; no puedes añadir más.");
  state.roster.push({name,role,power:memberTHP(name)});return true;
 }
 
@@ -300,11 +300,11 @@ function addManualPlayer(){
  const status=$("manualPlayerStatus");
  try{
   const requested=$("manualRole").value;
-  if(!["auto","starter","sub"].includes(requested))throw new Error("Selecciona Titular, Suplente o Plaza disponible.");
+  if(!["auto","starter","sub"].includes(requested))throw new Error("Selecciona Starter, Sub o Plaza disponible.");
   const name=canonical($("manualPlayer").value),existing=state.roster.find(r=>normal(r.name)===normal(name));
   const count=counts(),role=requested==="auto"?(existing?.role||(count.starter<20?"starter":"sub")):requested;
   const added=addRoster(name,role);
-  const message=added?"✓ Añadido: "+name+" · "+(role==="starter"?"Titular":"Suplente")+". THP cargado desde Supabase.":name+" ya está inscrito en este equipo.";
+  const message=added?"✓ Añadido: "+name+" · "+(role==="starter"?"Starter":"Sub")+". THP cargado desde Supabase.":name+" ya está inscrito en este equipo.";
   renderRoster();mutate();
   if(added)$("manualPlayer").value="";
   status.textContent=message;status.className="notice success";
@@ -341,7 +341,7 @@ function evaluateBulkRoster(){
   if(/^(?:fuerza\s+especial\s*[ab]|(?:team|equipo)\s*[ab]|desert\s+storm|(?:titulares?|suplentes?|starters?|substitutes?)\s*(?:\(\s*\d+\s*\))?)\s*[:\-–—]?\s*$/i.test(original))continue;
   const cleaned=original.replace(/^(?:\d{1,3}[.)]\s*|[-*•]\s*)/,"").trim();
   const found=cleaned.match(/^(.+?)\s*[-–—:]\s*(titular|suplente|starter|substitute|reserve)\s*\.?$/i);
-  if(!found){errors.push("Línea "+(i+1)+": usa Nombre - Titular o Nombre - Suplente ("+original+").");continue;}
+  if(!found){errors.push("Línea "+(i+1)+": usa Nombre - Starter o Nombre - Sub ("+original+").");continue;}
   const rawName=found[1].trim();
   const name=canonical(rawName);
   if(!name){errors.push("Línea "+(i+1)+": «"+rawName+"» no coincide con un miembro actual de SKWS.");continue;}
@@ -358,7 +358,7 @@ function evaluateBulkRoster(){
  for(const person of parsed){
   const previous=state.roster.find(r=>normal(r.name)===normal(person.name));
   if(!replace&&previous){
-   if(previous.role!==person.role)errors.push("Línea "+person.line+": «"+person.name+"» ya figura como "+(previous.role==="starter"?"Titular":"Suplente")+". Marca «Reemplazar convocatoria» para cambiarlo.");
+   if(previous.role!==person.role)errors.push("Línea "+person.line+": «"+person.name+"» ya figura como "+(previous.role==="starter"?"Starter":"Sub")+". Marca «Reemplazar convocatoria» para cambiarlo.");
    else unchanged++;
    continue;
   }
@@ -374,8 +374,8 @@ function evaluateBulkRoster(){
  }
  if(replace)removed=state.roster.filter(old=>!planned.some(p=>normal(old.name)===normal(p.name))).length;
  const starter=planned.filter(r=>r.role==="starter").length,sub=planned.filter(r=>r.role==="sub").length;
- if(starter>20)errors.push("Demasiados titulares: "+starter+"/20.");
- if(sub>10)errors.push("Demasiados suplentes: "+sub+"/10.");
+ if(starter>20)errors.push("Demasiados Starter: "+starter+"/20. Máximo 20.");
+ if(sub>10)errors.push("Demasiados Sub: "+sub+"/10. Máximo 10.");
  return {errors,parsed,planned,starter,sub,additions,unchanged,roleChanges,removed,replace};
 }
 function previewBulkRoster(){
@@ -383,7 +383,7 @@ function previewBulkRoster(){
  const result=evaluateBulkRoster();
  const box=$("bulkPreviewPanel");
  box.hidden=false;
- const summary="<strong>"+result.parsed.length+" reconocidos · "+result.starter+"/20 titulares · "+result.sub+"/10 suplentes</strong>"+
+ const summary="<strong>"+result.parsed.length+" reconocidos · "+result.starter+"/20 Starter · "+result.sub+"/10 Sub</strong>"+
   "<p class=\"muted\">"+(result.replace?"Reemplazar lista: ":"Añadir a la lista: ")+result.additions+" nuevos, "+result.unchanged+" sin cambios"+
   (result.replace?", "+result.roleChanges+" cambios de tipo y "+result.removed+" bajas.":".")+"</p>";
  const problems=result.errors.length?
@@ -391,7 +391,7 @@ function previewBulkRoster(){
   result.errors.map(e=>"<li>"+esc(e)+"</li>").join("")+"</ul></div>":
   "<div class=\"notice success\">✓ Lista válida. Puedes confirmar la importación. El THP se obtiene de Supabase.</div>";
  const details=result.parsed.length?"<details><summary>Ver los "+result.parsed.length+" jugadores reconocidos</summary><ol>"+
-  result.parsed.map(p=>"<li>"+esc(p.name)+" — "+(p.role==="starter"?"Titular":"Suplente")+"</li>").join("")+
+  result.parsed.map(p=>"<li>"+esc(p.name)+" — "+(p.role==="starter"?"Starter":"Sub")+"</li>").join("")+
   "</ol></details>":"";
  box.innerHTML=summary+problems+details+
   (!result.errors.length&&(result.starter<20||result.sub<10)?"<p class=\"muted\">Convocatoria incompleta: puedes añadir más jugadores después.</p>":"");
@@ -424,7 +424,7 @@ function applyBulkRoster(){
  bulkRosterPreviewSignature="";
  $("bulkApply").disabled=true;
  $("bulkPreviewPanel").hidden=true;
- $("bulkStatus").textContent="✓ Texto importado: "+result.starter+" titulares, "+result.sub+" suplentes. Guarda el borrador para sincronizarlo con SKWS.";
+ $("bulkStatus").textContent="✓ Texto importado: "+result.starter+" Starter, "+result.sub+" Sub. Guarda el borrador para sincronizarlo con SKWS.";
  $("bulkStatus").className="notice success";
  notice("✓ Participantes importados en Team "+state.team+". Guarda el borrador para conservarlos en Supabase.","success");
 }
@@ -432,8 +432,8 @@ function renderStats(){
  if(!state)return;
  const {starter,sub}=counts();
  const clearButton=$("clearTeamRoster");if(clearButton)clearButton.disabled=!(state.roster.length||proposals.length||rejectedOCR.size)||busy||acceptBusy;
- $("starterCount").textContent="Titulares "+starter+"/20";
- $("subCount").textContent="Suplentes "+sub+"/10";
+ $("starterCount").textContent="Starter "+starter+"/20 · máximo 20";
+ $("subCount").textContent="Sub "+sub+"/10 · máximo 10";
  $("starterCount").classList.toggle("warn",starter>20);
  $("subCount").classList.toggle("warn",sub>10);
  const missing=state.roster.filter(r=>r.power==null).map(r=>r.name),thpStatus=$("thpSyncStatus");
@@ -458,11 +458,11 @@ function renderRoster(){
  list.innerHTML=roster.length?roster.map(r=>
   '<article class="roster-card roster-card-compact" data-name="'+esc(r.name)+'">'+
   '<div class="person-name"><strong>'+esc(r.name)+'</strong>'+
-  '<small>'+esc(r.role==="starter"?"Titular":"Suplente")+
+  '<small>'+esc(r.role==="starter"?"Starter":"Sub")+
   ' · '+(r.power==null?"THP pendiente":number(r.power)+"M")+'</small></div>'+
   '<button type="button" class="remove" title="Quitar participante" aria-label="Quitar '+esc(r.name)+'">×</button>'+
   '</article>').join(""):
-  '<p class="muted">Todavía no hay participantes. Sube capturas o añádelos manualmente.</p>';
+  '<p class="muted">Todavía no hay participantes. Pega una lista de Starter y Sub o añádelos manualmente.</p>';
  renderStats();renderTeamAAudit();
 }
 function rosterChange(event){
@@ -787,10 +787,10 @@ function renderOCRApprovalRows(){
   playerOption(row.name,"Elegir miembro SKWS")+'</select>'+
   '<select class="ocr-approve-role" aria-label="Tipo de inscripción">'+
   (row.role==="starter"?
-   '<option value="starter" selected>Titular</option><option value="sub">Suplente</option>':
+   '<option value="starter" selected>Starter</option><option value="sub">Sub</option>':
    row.role==="sub"?
-   '<option value="sub" selected>Suplente</option><option value="starter">Titular</option>':
-   '<option value="" selected>Elegir tipo</option><option value="starter">Titular</option><option value="sub">Suplente</option>')+
+   '<option value="sub" selected>Sub</option><option value="starter">Starter</option>':
+   '<option value="" selected>Elegir tipo</option><option value="starter">Starter</option><option value="sub">Sub</option>')+
   '</select></div>'+
   '<p class="ocr-row-error" role="status"></p></div>').join("");
  $("ocrResultTotal").textContent=String(entries.length);
@@ -828,7 +828,7 @@ async function approveOCRPlayers(){
  for(const p of picks)if(p.name)names.set(normal(p.name),(names.get(normal(p.name))||0)+1);
  let invalid=false;
  for(const p of picks){
-  const error=!p.name?"Selecciona un miembro de SKWS.":!["starter","sub"].includes(p.role)?"Selecciona titular o suplente.":
+  const error=!p.name?"Selecciona un miembro de SKWS.":!["starter","sub"].includes(p.role)?"Selecciona Starter o Sub.":
    names.get(normal(p.name))>1?"El mismo miembro está seleccionado dos veces.":"";
   if(error){p.row.querySelector(".ocr-row-error").textContent=error;invalid=true;}
  }
@@ -1025,7 +1025,7 @@ function fillUnassignedSlots(){
   while(current[slot].length<target&&waiting.length){const p=waiting.shift();current[slot].push(p.name);filled++;}
  }
  mutate();
- notice(filled?"✓ Colocados "+filled+" titulares en plazas vacías de "+(phase==="phase1"?"Fase 1":"Fase 2")+". Las asignaciones anteriores no se han cambiado; revisa el reparto antes de publicar.":"No quedan titulares libres o plazas vacías en esta fase.","success");
+  notice(filled?"✓ Colocados "+filled+" Starter en plazas vacías de "+(phase==="phase1"?"Fase 1":"Fase 2")+". Las asignaciones anteriores no se han cambiado; revisa el reparto antes de publicar.":"No quedan Starter libres o plazas vacías en esta fase.","success");
 }
 function phaseTargets(){return phase==="phase1"?TARGET1:TARGET2;}
 function phaseSlots(){return phase==="phase1"?state.phase1:state.phase2;}
@@ -1038,7 +1038,7 @@ function addSpecial(type,name){
  if(type==="SUB"){setSubDestination(name,selectedBuilding,"phase1");return;}
  const starters=state.roster.filter(r=>r.role==="starter");if(!starters.some(r=>r.name===name))return;
  const assignedHospital=HOSP.some(k=>state.phase1[k].includes(name));
- if(!assignedHospital){notice("La misión especial de Fase 1 debe asignarse a un titular de hospital, no del Science Hub.","error");return;}
+ if(!assignedHospital){notice("La misión especial de Fase 1 debe asignarse a un Starter de hospital, no del Science Hub.","error");return;}
  for(const k of Object.keys(state.missions))state.missions[k]=state.missions[k].filter(n=>n!==name);
  state.missions[type].push(name);
  mutate();
@@ -1070,7 +1070,7 @@ function renderMap(){
  $("autoAssign").disabled=phase==="final";$("clearPhase").disabled=phase==="final";$("lastAssault").hidden=phase!=="final";
  $("specialSection").hidden=phase==="final";const shown=phase==="phase1"?SUB_P1:phase==="phase2"?SUB_P2:["SILO","INFO"];
  const obj=phaseSlots(),targets=phaseTargets();$("phaseCount").textContent=phase==="final"?"Orden activada por palabra clave":assignedNames(obj).length+"/20 asignados";
- $("phaseHelp").textContent=phase==="phase1"?"4 titulares por hospital y 4 en Science Hub. Info Center (2) y cada refinería (1) son misiones desde hospitales; nadie abandona Science Hub.":phase==="phase2"?"2 titulares por hospital; 4 en Silo; 2 en Arsenal, Mercenary, Science Hub e Info Center. Apoyo bidireccional Arsenal ↔ Info Center y Mercenary ↔ Science Hub.":"Los jugadores conocen de antemano el protocolo. Solo se activa cuando el responsable escriba la palabra clave al final.";
+ $("phaseHelp").textContent=phase==="phase1"?"4 Starter por hospital y 4 en Science Hub. Info Center (2) y cada refinería (1) son misiones desde hospitales; nadie abandona Science Hub.":phase==="phase2"?"2 Starter por hospital; 4 en Silo; 2 en Arsenal, Mercenary, Science Hub e Info Center. Apoyo bidireccional Arsenal ↔ Info Center y Mercenary ↔ Science Hub.":"Los jugadores conocen de antemano el protocolo. Solo se activa cuando el responsable escriba la palabra clave al final.";
  if(!shown.includes(selectedBuilding))selectedBuilding=shown[0];
  $("pins").innerHTML=shown.map(k=>{
  const b=BUILDINGS[k],n=phase==="phase1"?(k==="INFO"||k.startsWith("REF")?state.missions[k].length:obj[k]?.length||0):phase==="phase2"?obj[k]?.length||0:"";
@@ -1081,15 +1081,15 @@ function renderMap(){
  if(phase==="final"){$("buildingList").innerHTML='<div class="building"><h3>☢️ Nuclear Silo</h3><p>Todos los jugadores disponibles se concentran para tomar y mantener el Silo.</p></div><div class="building"><h3>📡 Info Center</h3><p>Tomar y mantener para aumentar los puntos del equipo. Abandonar los hospitales.</p></div>';return;}
  $("buildingList").innerHTML=Object.keys(targets).map(k=>{
  const b=BUILDINGS[k],names=obj[k]||[],unused=freeStarters(obj),subMap=phase==="phase1"?state.subs:state.subsPhase2,subNames=subMap[k]||[];
- return '<article class="building '+(selectedBuilding===k?"target":"")+' '+(names.length!==targets[k]?"missing":"")+'" id="building-'+k+'" data-slot="'+k+'"><div class="building-head"><h3>'+b.icon+' '+esc(b.label)+'</h3><span class="counter '+(names.length!==targets[k]?"warn":"")+'">'+names.length+'/'+targets[k]+'</span></div><div class="people">'+listPersons(names)+(subNames.length?'<div class="sub-building-note">🔵 Suplentes: '+esc(subNames.join(", "))+'</div>':"")+'</div><div class="assign-control"><select class="assign-select" aria-label="Asignar jugador a '+esc(b.label)+'"><option value="">Elegir titular libre</option>'+unused.map(r=>'<option value="'+esc(r.name)+'">'+esc(r.name)+' · '+(r.power==null?"?":number(r.power)+"M")+'</option>').join("")+'</select><button type="button" class="btn small assign-btn">＋</button></div></article>';
+ return '<article class="building '+(selectedBuilding===k?"target":"")+' '+(names.length!==targets[k]?"missing":"")+'" id="building-'+k+'" data-slot="'+k+'"><div class="building-head"><h3>'+b.icon+' '+esc(b.label)+'</h3><span class="counter '+(names.length!==targets[k]?"warn":"")+'">'+names.length+'/'+targets[k]+'</span></div><div class="people">'+listPersons(names)+(subNames.length?'<div class="sub-building-note">🔵 Sub: '+esc(subNames.join(", "))+'</div>':"")+'</div><div class="assign-control"><select class="assign-select" aria-label="Asignar jugador a '+esc(b.label)+'"><option value="">Elegir Starter libre</option>'+unused.map(r=>'<option value="'+esc(r.name)+'">'+esc(r.name)+' · '+(r.power==null?"?":number(r.power)+"M")+'</option>').join("")+'</select><button type="button" class="btn small assign-btn">＋</button></div></article>';
  }).join("");
  if(phase==="phase1")renderSpecials();
  if(phase==="phase2"){
   const refineryCards=["REF1","REF2"].map(k=>{
    const subs=state.subsPhase2[k]||[];
    return '<article class="building" id="building-'+k+'" data-slot="'+k+'"><h3>'+BUILDINGS[k].icon+' '+esc(BUILDINGS[k].label)+'</h3><div class="people">'+
-    (subs.length?'<div class="sub-building-note">🔵 Suplentes: '+esc(subs.join(", "))+'</div>':'<p class="muted">Sin suplentes destinados.</p>')+
-    '</div><p class="muted">Destino de suplentes, sin plazas adicionales de titular.</p></article>';
+    (subs.length?'<div class="sub-building-note">🔵 Sub: '+esc(subs.join(", "))+'</div>':'<p class="muted">Sin Sub destinados.</p>')+
+    '</div><p class="muted">Destino de Sub, sin plazas Starter adicionales.</p></article>';
   }).join("");
   $("buildingList").insertAdjacentHTML("beforeend",refineryCards);
   renderPhase2Subs();
@@ -1101,7 +1101,7 @@ function renderSpecials(){
  const already=new Set(Object.values(state.missions).flat());
  $("specialList").innerHTML=groups.map(([slot,title,count])=>{
   const names=state.missions[slot];
-  return '<article class="building" data-special="'+slot+'" data-slot="'+slot+'"><div class="building-head"><h3>'+esc(title)+'</h3><span class="counter">'+names.length+'/'+count+'</span></div><div class="people">'+listPersons(names,"mission")+'</div><div class="assign-control"><select class="assign-select" aria-label="Asignar '+esc(title)+'"><option value="">Elegir titular de hospital</option>'+hospitalStarters.filter(r=>!already.has(r.name)).map(r=>'<option value="'+esc(r.name)+'">'+esc(r.name)+'</option>').join("")+'</select><button type="button" class="btn small assign-btn">＋</button></div></article>';
+  return '<article class="building" data-special="'+slot+'" data-slot="'+slot+'"><div class="building-head"><h3>'+esc(title)+'</h3><span class="counter">'+names.length+'/'+count+'</span></div><div class="people">'+listPersons(names,"mission")+'</div><div class="assign-control"><select class="assign-select" aria-label="Asignar '+esc(title)+'"><option value="">Elegir Starter de hospital</option>'+hospitalStarters.filter(r=>!already.has(r.name)).map(r=>'<option value="'+esc(r.name)+'">'+esc(r.name)+'</option>').join("")+'</select><button type="button" class="btn small assign-btn">＋</button></div></article>';
  }).join("");
  $("specialList").insertAdjacentHTML("beforeend",renderSubDestinationPanel("phase1"));
 }
@@ -1121,15 +1121,15 @@ function renderSubDestinationPanel(which){
    targetKeys.map(k=>'<option value="'+k+'"'+(k===destination?' selected':'')+'>'+esc(BUILDINGS[k].label)+'</option>').join('')+
    '</select></div>';
  }).join("");
- return '<div class="building phase2-sub-panel"><div class="building-head"><h3>🔵 Destinos manuales de suplentes · '+(first?'Fase 1':'Fase 2')+'</h3><span class="counter '+(assigned!==subs.length?'warn':'')+'">'+assigned+'/'+subs.length+'</span></div>'+
-  '<p class="muted"><span>'+(first?'Elige libremente un hospital, Science Hub, Info Center o una refinería. Silo, Arsenal y Mercenary siguen cerrados durante esta fase.':'Elige cualquier edificio para cada suplente: Silo, Science Hub, Arsenal, Info Center, Mercenary, hospitales o refinerías.')+'</span> <span>Los suplentes no ocupan plazas adicionales; solo entran cuando hay hueco.</span></p>'+
-  '<div class="phase2-sub-grid">'+(cards||'<p class="muted">No hay suplentes inscritos.</p>')+'</div></div>';
+ return '<div class="building phase2-sub-panel"><div class="building-head"><h3>🔵 Destinos manuales de Sub · '+(first?'Fase 1':'Fase 2')+'</h3><span class="counter '+(assigned!==subs.length?'warn':'')+'">'+assigned+'/'+subs.length+'</span></div>'+
+  '<p class="muted"><span>'+(first?'Elige libremente un hospital, Science Hub, Info Center o una refinería. Silo, Arsenal y Mercenary siguen cerrados durante esta fase.':'Elige cualquier edificio para cada Sub: Silo, Science Hub, Arsenal, Info Center, Mercenary, hospitales o refinerías.')+'</span> <span>Los Sub no ocupan plazas adicionales; solo entran cuando hay hueco.</span></p>'+
+  '<div class="phase2-sub-grid">'+(cards||'<p class="muted">No hay Sub inscritos.</p>')+'</div></div>';
 }
 function autoAssign(){
  if(!state||phase==="final")return;
  const starters=state.roster.filter(r=>r.role==="starter");
  if(!starters.length){
-  notice("No hay titulares inscritos. Añade jugadores en «02 · Equipo» antes de repartir el mapa.","error");
+  notice("No hay Starter inscritos. Añade jugadores en «02 · Equipo» antes de repartir el mapa.","error");
   return;
  }
  const withoutPower=starters.filter(r=>r.power==null||!Number.isFinite(Number(r.power))||Number(r.power)<=0);
@@ -1178,17 +1178,17 @@ function autoAssign(){
  const remaining=20-starters.length;
  const partial=remaining>0||withoutPower.length>0;
  let message=remaining>0?
-  "Repartidos "+starters.length+"/20 titulares inscritos en "+(phase==="phase1"?"Fase 1":"Fase 2")+
+  "Repartidos "+starters.length+"/20 Starter inscritos en "+(phase==="phase1"?"Fase 1":"Fase 2")+
   ". Faltan "+remaining+" por inscribir; sus plazas siguen vacías. ":
-  "✓ Los 20 titulares repartidos en "+(phase==="phase1"?"Fase 1":"Fase 2")+". ";
- if(withoutPower.length)message+=withoutPower.length+" titular"+(withoutPower.length===1?"":"es")+
+  "✓ Los 20 Starter repartidos en "+(phase==="phase1"?"Fase 1":"Fase 2")+". ";
+ if(withoutPower.length)message+=withoutPower.length+" Starter"+
   " sin THP: reparto provisional, no equilibrado por poder. Añade sus THP y revisa el mapa. ";
  notice(message+"Comprueba el reparto antes de guardar.",partial?"info":"success");
 }
 function validate(){
  const errors=[],warnings=[];const countsNow=counts();
- if(countsNow.starter!==20)errors.push("Convocatoria: hay "+countsNow.starter+"/20 titulares inscritos; faltan "+(20-countsNow.starter)+" personas en el roster.");
- if(countsNow.sub>10)errors.push("Convocatoria: hay más de 10 suplentes.");
+ if(countsNow.starter!==20)errors.push("Convocatoria: hay "+countsNow.starter+"/20 Starter; faltan "+(20-countsNow.starter)+" personas. Máximo 20 Starter.");
+ if(countsNow.sub>10)errors.push("Convocatoria: hay más de 10 Sub. Máximo 10 Sub.");
  if(new Set(state.roster.map(r=>normal(r.name))).size!==state.roster.length)errors.push("Hay jugadores duplicados en la convocatoria.");
  const overlap=state.roster.filter(r=>rosterOther.has(normal(r.name))).map(r=>r.name);if(overlap.length)errors.push("Inscritos también en el otro equipo: "+overlap.join(", ")+".");
  if(state.roster.some(r=>r.power==null))warnings.push("Hay THP sin registrar en Supabase. El mapa puede prepararse, pero el reparto equilibrado queda provisional hasta actualizar las fichas de miembros.");
@@ -1196,7 +1196,7 @@ function validate(){
   const assigned=assignedNames(state[phaseKey]);
   for(const [slot,n]of Object.entries(targets))if(state[phaseKey][slot].length!==n)errors.push((phaseKey==="phase1"?"Fase 1 (MAPA): ":"Fase 2 (MAPA): ")+BUILDINGS[slot].label+" tiene "+state[phaseKey][slot].length+"/"+n+" plazas asignadas; no significa que falten inscritos.");
   if(new Set(assigned).size!==assigned.length)errors.push("Un jugador figura dos veces en "+phaseKey+".");
-  if(assigned.some(n=>!state.roster.some(r=>r.name===n&&r.role==="starter")))errors.push("Una fase contiene alguien que no es titular.");
+  if(assigned.some(n=>!state.roster.some(r=>r.name===n&&r.role==="starter")))errors.push("Una fase contiene alguien que no es Starter.");
  }
  for(const [key,n]of [["INFO",2],["REF1",1],["REF2",1]])if(state.missions[key].length!==n)errors.push("Misión "+BUILDINGS[key].label+": "+state.missions[key].length+"/"+n+".");
  const missions=assignedNames(state.missions);if(new Set(missions).size!==missions.length)errors.push("Hay un jugador asignado a dos misiones simultáneas en Fase 1.");
@@ -1205,11 +1205,11 @@ function validate(){
  for(const [field,phaseLabel,validKeys] of [["subs","Fase 1",SUB_P1],["subsPhase2","Fase 2",SUB_P2]]){
   const allEntries=Object.entries(state[field]);
   const subsAssigned=allEntries.flatMap(([,names])=>names);
-  if(allEntries.some(([k,names])=>!validKeys.includes(k)&&names.length))errors.push("Hay suplentes en un edificio cerrado de "+phaseLabel+".");
-  if(subsAssigned.length!==subNames.length||new Set(subsAssigned).size!==subsAssigned.length||subNames.some(n=>!subsAssigned.includes(n)))errors.push("Todos los suplentes deben tener exactamente un destino asignado en "+phaseLabel+".");
+  if(allEntries.some(([k,names])=>!validKeys.includes(k)&&names.length))errors.push("Hay Sub en un edificio cerrado de "+phaseLabel+".");
+  if(subsAssigned.length!==subNames.length||new Set(subsAssigned).size!==subsAssigned.length||subNames.some(n=>!subsAssigned.includes(n)))errors.push("Todos los Sub deben tener exactamente un destino asignado en "+phaseLabel+".");
  }
- if(!state.leader||!state.roster.some(r=>r.name===state.leader&&r.role==="starter"))errors.push("Elige un titular como responsable de la palabra clave.");
- if(state.alternate&&(!state.roster.some(r=>r.name===state.alternate&&r.role==="starter")||state.alternate===state.leader))errors.push("El responsable alternativo debe ser otro titular.");
+ if(!state.leader||!state.roster.some(r=>r.name===state.leader&&r.role==="starter"))errors.push("Elige un Starter como responsable de la palabra clave.");
+ if(state.alternate&&(!state.roster.some(r=>r.name===state.alternate&&r.role==="starter")||state.alternate===state.leader))errors.push("El responsable alternativo debe ser otro Starter.");
  if(!state.keyword.trim())errors.push("Define la palabra clave del Último Asalto.");
  return {errors,warnings};
 }
