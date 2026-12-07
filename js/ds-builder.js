@@ -403,7 +403,7 @@ function previewBulkRoster(){
  $("bulkStatus").textContent=result.errors.length?"No se ha modificado la convocatoria.":"Revisión completa. Confirma para aplicar los cambios.";
  $("bulkStatus").className="notice "+(result.errors.length?"error":"info");
 }
-async async function applyBulkRoster(){
+async function applyBulkRoster(){
  if(!state||!bulkRosterPreviewSignature||bulkRosterPreviewSignature!==bulkSignature()){
   invalidateBulkRoster();
   notice("La convocatoria ha cambiado. Comprueba de nuevo el texto antes de importarlo.","error");return;
