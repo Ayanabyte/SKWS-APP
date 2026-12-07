@@ -1,21 +1,14 @@
-name: Validate and deploy SKWS
+name: Validate SKWS
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,15 +16,5 @@ jobs:
           node-version: '24'
       - name: Check JavaScript
         run: for file in js/*.js; do node --check "$file" || exit 1; done
-      - uses: actions/configure-pages@v5
-      - name: Prepare site
-        run: |
-          mkdir _site
-          cp *.html style.css _site/
-          cp -R assets js _site/
-          touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - uses: actions/deploy-pages@v4
-        id: deploy
+      - name: Check required files
+        run: test -f index.html && test -f ds-builder.html && test -f js/config.js
