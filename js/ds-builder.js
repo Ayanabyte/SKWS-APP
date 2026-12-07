@@ -73,7 +73,7 @@ function syncLocalMemberTHP(name){
 }
 async function refreshOfficialTHP({render=true}={}){
  const {data,error}=await sb.from("skws_players").select("name,thp").order("name");
- if(error)throw new Error("No se pudo cargar THP de Supabase: "+error.message);
+ if(error)throw new Error("No se pudo cargar THP de los datos almacenados: "+error.message);
  (data||[]).forEach(rememberProfile);
  if(state)for(const r of state.roster)r.power=memberTHP(r.name);
  if(render&&state){renderRoster();mutate();}
@@ -85,7 +85,7 @@ async function raiseOfficialTHP(name,ocrValue,{reviewed=false,initializing=false
  if(!official||!Number.isFinite(next)||next<=0||next>9999)return {status:"invalid"};
  const {data:latest,error:readError}=await sb.from("skws_players").select("name,thp").eq("name",official).maybeSingle();
  if(readError)throw readError;
- if(!latest)throw new Error("No existe el miembro "+official+" en Supabase.");
+ if(!latest)throw new Error("No existe el miembro "+official+" en los datos almacenados.");
  rememberProfile(latest);
  const previous=parseOfficialTHP(latest.thp);
  if(previous!=null&&next<=previous+0.00001){syncLocalMemberTHP(official);return {status:"unchanged",previous,current:previous};}
@@ -261,7 +261,7 @@ function clearTeamRoster(){
  const yes=window.confirm("¿Borrar los "+total+" jugadores del Team "+state.team+
   " ("+state.battle_date+") y vaciar sus asignaciones en ambas fases?"+
   (pending?" También se descartarán los resultados pendientes del OCR.":"")+
-  "\n\nNo se borrarán los miembros SKWS ni sus THP de Supabase. Para conservar el borrado, guarda el borrador.");
+  "\n\nNo se borrarán los miembros SKWS ni sus THP de los datos almacenados. Para conservar el borrado, guarda el borrador.");
  if(!yes)return false;
  // Empty all current-team placements, including substitute routes and missions.
  for(const field of ["phase1","phase2","missions","subs","subsPhase2"]){
@@ -304,7 +304,7 @@ function addManualPlayer(){
   const name=canonical($("manualPlayer").value),existing=state.roster.find(r=>normal(r.name)===normal(name));
   const count=counts(),role=requested==="auto"?(existing?.role||(count.starter<20?"starter":"sub")):requested;
   const added=addRoster(name,role);
-  const message=added?"✓ Añadido: "+name+" · "+(role==="starter"?"Starter":"Sub")+". THP cargado desde Supabase.":name+" ya está inscrito en este equipo.";
+  const message=added?"✓ Añadido: "+name+" · "+(role==="starter"?"Starter":"Sub")+". THP cargado desde los datos almacenados.":name+" ya está inscrito en este equipo.";
   renderRoster();mutate();
   if(added)$("manualPlayer").value="";
   status.textContent=message;status.className="notice success";
@@ -392,7 +392,7 @@ function previewBulkRoster(){
  const problems=result.errors.length?
   "<div class=\"notice error\"><strong>Corrige estas incidencias antes de importar:</strong><ul>"+
   result.errors.map(e=>"<li>"+esc(e)+"</li>").join("")+"</ul></div>":
-  "<div class=\"notice success\">✓ Lista válida. Puedes confirmar la importación. El THP se obtiene de Supabase y solo aumenta si el texto contiene un valor superior.</div>";
+  "<div class=\"notice success\">✓ Lista válida. Puedes confirmar la importación. El THP se obtiene de los datos almacenados y solo aumenta si el texto contiene un valor superior.</div>";
  const details=result.parsed.length?"<details><summary>Ver los "+result.parsed.length+" jugadores reconocidos</summary><ol>"+
   result.parsed.map(p=>"<li>"+esc(p.name)+" — "+(p.role==="starter"?"Starter":"Sub")+" — THP: "+(Math.max(p.inputTHP||0,memberTHP(p.name)||0)?Math.max(p.inputTHP||0,memberTHP(p.name)||0).toFixed(2).replace(".",","):"—")+"</li>").join("")+
   "</ol></details>":"";
@@ -434,7 +434,7 @@ async function applyBulkRoster(){
  $("bulkPreviewPanel").hidden=true;
  $("bulkStatus").textContent="✓ Texto importado: "+result.starter+" Starter, "+result.sub+" Sub. Guarda el borrador para sincronizarlo con SKWS.";
  $("bulkStatus").className="notice success";
- notice("✓ Participantes importados en Team "+state.team+". Guarda el borrador para conservarlos en Supabase.","success");
+ notice("✓ Participantes importados en Team "+state.team+". Guarda el borrador para conservarlos en los datos almacenados.","success");
 }
 function renderStats(){
  if(!state)return;
@@ -448,7 +448,7 @@ function renderStats(){
  if(thpStatus){
   thpStatus.className="mini-status";
   thpStatus.textContent=!state.roster.length
-   ?"THP sincronizado desde Supabase."
+   ?"THP sincronizado desde los datos almacenados."
    :missing.length
     ?"Sin THP guardado: "+missing.join(" · ")
     :"THP de "+state.roster.length+" jugadores sincronizado.";
@@ -533,7 +533,7 @@ async function ensureHigherTHP(name,value,{reviewed=true}={}){
  const saved=memberTHP(name);if(saved!=null&&value<=saved)return {status:"unchanged",current:saved};
  const result=await raiseOfficialTHP(name,value,{reviewed});
  if(result.status==="review")throw new Error("La lectura supera ampliamente el THP actual: revisa el valor antes de actualizar.");
- if(result.status==="changed-elsewhere"&&(result.current==null||result.current+0.00001<value))throw new Error("Otro administrador cambió este THP en Supabase. Vuelve a actualizar antes de intentarlo.");
+ if(result.status==="changed-elsewhere"&&(result.current==null||result.current+0.00001<value))throw new Error("Otro administrador cambió este THP en los datos almacenados. Vuelve a actualizar antes de intentarlo.");
  if(result.status==="invalid")throw new Error("El THP no es válido.");
  return result;
 }
@@ -904,7 +904,7 @@ async function readShots(){
  busy=true;$("readShots").disabled=true;$("ocrStatus").hidden=false;proposals=[];rejectedOCR=new Map();ocrHasRead=true;
  const errors=[];let readCount=0;
  try{
-  try{await refreshOfficialTHP({render:false});}catch(e){errors.push("THP de Supabase: "+String(e?.message||e));}
+  try{await refreshOfficialTHP({render:false});}catch(e){errors.push("THP de los datos almacenados: "+String(e?.message||e));}
   const worker=await getOCRWorker();
   for(let i=0;i<shots.length;i++){
    $("ocrStatus").textContent="Leyendo captura "+(i+1)+"/"+shots.length+" · "+shots[i].name;
@@ -933,9 +933,9 @@ async function readShots(){
 function thpComparison(name){
  const official=canonical(name),saved=memberTHP(official),read=ocrPowerReadings.get(normal(official));
  const value=read?.value??null;
- if(read?.conflict)return {status:"conflict",saved,value:null,label:"Lecturas distintas: se conserva Supabase",canApply:false};
+ if(read?.conflict)return {status:"conflict",saved,value:null,label:"Lecturas distintas: se conservan los datos almacenados",canApply:false};
  if(value==null)return {status:"missing",saved,value:null,label:"Sin THP fiable en la captura",canApply:false};
- if(saved!=null&&value<saved-.00001)return {status:"lower",saved,value,label:"THP inferior: conservar Supabase",canApply:false};
+ if(saved!=null&&value<saved-.00001)return {status:"lower",saved,value,label:"THP inferior: conservar los datos almacenados",canApply:false};
  if(saved!=null&&Math.abs(value-saved)<=.00001)return {status:"same",saved,value,label:"Sin cambios",canApply:false};
  if(saved!=null&&value-saved>MAX_OCR_THP_INCREASE+.00001)return {status:"too-high",saved,value,label:"Subida superior a 5M: ignorar lectura",canApply:false};
  return {status:read.verified?"increase":"uncertain",saved,value,label:!read.verified?"Solo una lectura · comprueba la cifra":saved==null?"Sin THP guardado: confirmar lectura":"Subida válida: +"+number(value-saved)+"M",canApply:true,verified:!!read.verified};
@@ -948,7 +948,7 @@ function renderTHPReview(){
    '<input type="checkbox" class="thp-approval-check" '+(compare.canApply?(compare.verified?'checked':''):'disabled')+
    ' aria-label="Actualizar THP de '+esc(name)+'">'+
    '<div><div class="thp-review-name">'+esc(name)+'</div>'+
-   '<div class="thp-review-values"><span>Supabase: <strong>'+(compare.saved==null?'—':number(compare.saved)+'M')+'</strong></span>'+
+   '<div class="thp-review-values"><span>Datos almacenados: <strong>'+(compare.saved==null?'—':number(compare.saved)+'M')+'</strong></span>'+
    '<span>OCR: <strong>'+(compare.value==null?'—':number(compare.value)+'M')+'</strong></span></div>'+
    '<div class="thp-review-status">'+esc(compare.label)+'</div></div></label>';
  }).join("")||'<p class="muted">Primero acepta jugadores en la convocatoria para comparar sus THP.</p>';
@@ -977,7 +977,7 @@ async function openTHPReview(){
    if(typeof dialog.showModal==="function")dialog.showModal();
    else dialog.setAttribute("open","");
   }
- }catch(error){notice("No se pudo consultar el THP de Supabase: "+String(error?.message||error),"error");}
+ }catch(error){notice("No se pudo consultar el THP de los datos almacenados: "+String(error?.message||error),"error");}
  finally{btn.disabled=false;}
 }
 async function applyTHPReview(){
@@ -1199,7 +1199,7 @@ function validate(){
  if(countsNow.sub>10)errors.push("Convocatoria: hay más de 10 Sub. Máximo 10 Sub.");
  if(new Set(state.roster.map(r=>normal(r.name))).size!==state.roster.length)errors.push("Hay jugadores duplicados en la convocatoria.");
  const overlap=state.roster.filter(r=>rosterOther.has(normal(r.name))).map(r=>r.name);if(overlap.length)errors.push("Inscritos también en el otro equipo: "+overlap.join(", ")+".");
- if(state.roster.some(r=>r.power==null))warnings.push("Hay THP sin registrar en Supabase. El mapa puede prepararse, pero el reparto equilibrado queda provisional hasta actualizar las fichas de miembros.");
+ if(state.roster.some(r=>r.power==null))warnings.push("Hay THP sin registrar en los datos almacenados. El mapa puede prepararse, pero el reparto equilibrado queda provisional hasta actualizar las fichas de miembros.");
  for(const [phaseKey,targets] of [["phase1",TARGET1],["phase2",TARGET2]]){
   const assigned=assignedNames(state[phaseKey]);
   for(const [slot,n]of Object.entries(targets))if(state[phaseKey][slot].length!==n)errors.push((phaseKey==="phase1"?"Fase 1 (MAPA): ":"Fase 2 (MAPA): ")+BUILDINGS[slot].label+" tiene "+state[phaseKey][slot].length+"/"+n+" plazas asignadas; no significa que falten inscritos.");
@@ -1257,7 +1257,7 @@ async function saveDraft(published=false){
   const payload={battle_date:state.battle_date,team:state.team,draft:JSON.parse(JSON.stringify(state)),updated_at:new Date().toISOString()};
   if(published){payload.published=JSON.parse(JSON.stringify(state));payload.published_at=new Date().toISOString();}
   const {error}=await sb.from("skws_plans").upsert(payload,{onConflict:"battle_date,team"});if(error)throw error;storeLocal();await loadSavedDrafts().catch(e=>console.warn('Listado de borradores DS:',e));
-  notice(published?"✓ Estrategia publicada para Team "+state.team+". La web DS mostrará esta versión.":"✓ Borrador guardado en Supabase (todavía no publicado).","success");return true;
+  notice(published?"✓ Estrategia publicada para Team "+state.team+". La web DS mostrará esta versión.":"✓ Borrador guardado en los datos almacenados (todavía no publicado).","success");return true;
  }catch(e){notice("No se pudo "+(published?"publicar":"guardar")+": "+e.message,"error");return false;}finally{busy=false;for(const b of ["publishPlan","saveDraftPlan","saveDraftBottom"])$(b).disabled=false;renderValidation();}
 }
 function drawText(ctx,text,x,y,maxWidth,font,color){ctx.font=font;ctx.fillStyle=color;ctx.fillText(String(text),x,y,maxWidth);}
